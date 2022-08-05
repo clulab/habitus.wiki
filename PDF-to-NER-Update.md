@@ -9,22 +9,25 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
     * `rm -r metrics_graph_json_report_v5`
     * `rm error_analysis/*.csv`
     * `rm coranking/*.csv`
-1. You will probably need to install an executable program called mallet plus a few Python packages with `pip` as well as R libraries with `RStudio` when they are found to be missing.  Note that Python maybe installed as `python3` on your system.
-    * mallet
+1. You will probably need to install an executable program called `mallet` plus a few Python packages with `pip` as well as R libraries with `RStudio` when they are found to be missing.  Note that Python maybe installed as `python3` on your system.
+    * Install mallet.
         * [Download](http://mallet.cs.umass.edu/dist/mallet-2.0.8.zip) and unzip.  These instructions assume that the executables are available at `./mallet-2.0.8/bin`.
         * You may need to set the environment variable `MALLET_HOME`.
-    * python using `pip install`
+    * Use `pip install` for these Python libraries:
         * networkx
         * nltk
         * pyvis
         * spacy
         * gensim (use `pip install gensim==3.8.3`)
         * matplotlib
-    * from within python
+    * From within Python, download additional parts of nltk.
         * `import nltk; nltk.download('popular')`; exit()
-    * from command line
+    * From the command line, download additional parts of spacy.
         * `python -m spacy download en_core_web_lg`
-    * RStudio
+    * RStudio should offer to install packages automatically when you open these files manually:
+        * animate_importance.Rmd
+        * R/compute_metrics.R
+        * R/get_wrong_pred.R
 1. Run [get_sent_ner.py](https://github.com/picsolab/Habitus-SRE/blob/main/get_sent_ner.py): `python get_sent_ner.py --folder report_v5`.  It converts the individual `.txt.restored.out` files to a single file, `data/sent_ner_report_v5.csv`, with these changes: a header line is added; the tabs are converted to commas appropriate for a csv file; sentences are not separated by blank lines; specific named entity labels PER, ORG, and ACRONYM are replaced with a generic ANIMATE.
 1. The next step involves [get_graph.py](https://github.com/picsolab/Habitus-SRE/blob/main/get_graph.py).  Run `python get_graph.py --file data/sent_ner_report_v5.csv`.  This will produce files `data/entityID_text_report_v5.csv` and `data/sentID_text_report_v5.csv` as well as directories `graph_json_report_v5` and `graph_viz_report_v5` containing 12 files each.
 1. A model is trained with `python topic_model.py --file data/sentID_text_report_v5.csv --mallet ./mallet-2.0.8/bin/mallet`.  This step may not work under Windows.  The file `data/topic_model_report_v5.csv` is produced as well as the directory `conll_data/report_v5` with 100 files and the image `elbow_chart.png`.
