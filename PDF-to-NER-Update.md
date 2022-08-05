@@ -11,7 +11,7 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
     * `rm coranking/*.csv`
 1. You will probably need to install an executable program called mallet plus a few Python packages with `pip` as well as R libraries with `RStudio` when they are found to be missing.  Note that Python maybe installed as `python3` on your system.
     * mallet
-        * [Download](http://mallet.cs.umass.edu/dist/mallet-2.0.8.zip) and unzip.  These instructions assume that the executables are available at `./mallet/bin`.
+        * [Download](http://mallet.cs.umass.edu/dist/mallet-2.0.8.zip) and unzip.  These instructions assume that the executables are available at `./mallet-2.0.8/bin`.
         * You may need to set the environment variable `MALLET_HOME`.
     * python using `pip install`
         * networkx
@@ -19,6 +19,7 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
         * pyvis
         * spacy
         * gensim (use `pip install gensim==3.8.3`)
+        * matplotlib
         <!--* spylon-kernel-->
         <!--* ruamel.yaml-->    
     * from within python
@@ -28,6 +29,7 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
     * RStudio
 1. Run [get_sent_ner.py](https://github.com/picsolab/Habitus-SRE/blob/main/get_sent_ner.py): `python get_sent_ner.py --folder report_v5`.  It converts the individual `.txt.restored.out` files to a single file, `data/sent_ner_report_v5.csv`, with these changes: a header line is added; the tabs are converted to commas appropriate for a csv file; sentences are not separated by blank lines; specific named entity labels PER, ORG, and ACRONYM are replaced with a generic ANIMATE.
 1. The next step involves [get_graph.py](https://github.com/picsolab/Habitus-SRE/blob/main/get_graph.py).  Run `python get_graph.py --file data/sent_ner_report_v5.csv`.  This will produce files `data/entityID_text_report_v5.csv` and `data/sentID_text_report_v5.csv` as well as directories `graph_json_report_v5` and `graph_viz_report_v5` containing 12 files each.
+1. A model is trained with `python topic_model.py --file data/sentID_text_report_v5.csv --mallet ./mallet-2.0.8/bin/mallet`.  This step may not work under Windows.
 1. Run the Jupyter notebook [coranking/hetero-network-embedding.ipynb](https://github.com/picsolab/Habitus-SRE/blob/main/coranking/hetero-network-embedding.ipynb) from its directory in order to produce the files `coranking/weight-Wvs.csv` and `coranking/Wvs.csv`, which are needed for the next step.  Some of the last cells may fail, but that's OK.  The command is usually `jupyter notebook`.
 1. Run the program [get_coranking_graph.py](https://github.com/picsolab/Habitus-SRE/blob/main/get_coranking_graph.py) with the command `python get_coranking_graph.py --file data/topic_model_report_v5.csv` to produce four reports in the directory `graph_json_report_v5` with the `.json` extension and and four more in directory `graph_viz_report_v5` with the `.html` extension: `lda_ordered_top10_all`, `lda_ordered_top1_all`. `lda_top10_all`, and `lda_top1_all`.  **This program is dependent on `data/topic_model_report_v5.csv` but it is unclear how that is produced.**
 1. Metrics are calculated with [get_metrics.py](https://github.com/picsolab/Habitus-SRE/blob/main/get_metrics.py).  The command is `python get_metrics.py --folder graph_json_report_v5` and it results in a new directory `metrics_graph_json_report_v5`.  This creates a large number of files (96) in the directory `metrics_graph_json_report_v5`.
