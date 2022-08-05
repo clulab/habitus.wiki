@@ -9,21 +9,20 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
     * `rm -r metrics_graph_json_report_v5`
     * `rm error_analysis/*.csv`
     * `rm coranking/*.csv`
-1. You will probably need to install an executable program called mallet plus a few Python packages with `pip` as well as R libraries with `RStudio` when they are found to be missing.
+1. You will probably need to install an executable program called mallet plus a few Python packages with `pip` as well as R libraries with `RStudio` when they are found to be missing.  Note that Python maybe installed as `python3` on your system.
     * mallet
         * [Download](http://mallet.cs.umass.edu/dist/mallet-2.0.8.zip) and unzip.  These instructions assume that the executables are available at `./mallet/bin`.
         * You may need to set the environment variable `MALLET_HOME`.
     * python using `pip install`
-        * spylon-kernel
         * networkx
         * nltk
         * pyvis
-        * ruamel.yaml
-        * nltk
-        * gensim (use `pip install gensim==3.8.3`)
         * spacy
+        * gensim (use `pip install gensim==3.8.3`)
+        <!--* spylon-kernel-->
+        <!--* ruamel.yaml-->    
     * from within python
-        * `import nltk; nltk.download('popular')`
+        * `import nltk; nltk.download('popular')`; exit()
     * from command line
         * `python -m spacy download en_core_web_lg`
     * RStudio
