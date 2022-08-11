@@ -1,4 +1,4 @@
-This project has been used to create custom [GloVe](https://nlp.stanford.edu/projects/glove/) embeddings.  Most of the instructions are located, but this page includes a link to the output.
+This project has been used to create custom [GloVe](https://nlp.stanford.edu/projects/glove/) embeddings.  Most of the instructions are located elsewhere, but this wiki page includes a link to the output.
 
 1. Follow instructions in the [README](https://github.com/clulab/habitus/tree/main/dockerGlove) file.
 
