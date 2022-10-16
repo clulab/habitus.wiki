@@ -22,6 +22,7 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
         * matplotlib
         * pandas
         * tqdm
+        * sklearn
     * From within Python, download additional parts of nltk.
         * `import nltk; nltk.download('popular')`; exit()
     * From the command line, download additional parts of spacy.
