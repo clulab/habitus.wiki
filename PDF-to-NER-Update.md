@@ -20,6 +20,7 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
         * spacy
         * gensim (use `pip install gensim==3.8.3`)
         * matplotlib
+        * pandas
     * From within Python, download additional parts of nltk.
         * `import nltk; nltk.download('popular')`; exit()
     * From the command line, download additional parts of spacy.
