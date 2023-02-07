@@ -1,6 +1,17 @@
-These are the steps needed to update the Named Entity Recognition (NER) based on new data from an updated collection of PDFs or updated procedures for extracting named entities:
+The files recorded in the table below correspond to key stages of the process described subsequently. 
 
-1. Collect the [PDFs](https://drive.google.com/drive/folders/1B3XakBVaqtQHXteitINZIYeZ5dWhAPtZ?usp=sharing) and place them in `../corpora/SAED100/pdf`, for example.
+| Stage | File | Notes |
+| --: | --- | --- |
+| 1 | [SAED100.pdf.zip](https://drive.google.com/file/d/1P2rAnJ25T9Vf76nyLDC9CbS8yJwHyl4u/view?usp=share_link) | Original PDF files |
+| 2 | [SAED100.txt.zip](https://drive.google.com/file/d/13vGcUYFw0zhMdbIkd9vlD9SewHS4f4q1/view?usp=sharing) | Text files after conversion from PDF |
+| 4 | [SAED100.out.zip](https://drive.google.com/file/d/1QWgcjI_xXQ-Hd97dE_FrX7_IaPxZqdDf/view?usp=sharing) | Annotated files with named entities and all sentences |
+| 13 | [baseline_non_entities.csv](https://drive.google.com/file/d/10egvhkGyHD_as0Y4Ul2EZs6KkyscnCeD/view?usp=sharing) | List of non-entities |
+| 14 | [SAED100.conll.uncorrected](https://drive.google.com/file/d/1jafrepHKQ1IXHA3oJ5SHwMe3JPC_KRgk/view?usp=sharing) | Single annotated file in CONLL format with only sentences needing correction |
+| 14 | [SAED100.conll](https://drive.google.com/file/d/1e_Vcueai6RMAcxCdZC1k38_Y260A-h7L/view?usp=sharing) | The same with the actual corrections for retraining |
+
+The steps below are needed in order to update Named Entity Recognition (NER) because of either new data from an updated collection of PDFs (i.e., data changes) or updated procedures for extracting named entities (i.e., code changes):
+
+1. Collect the [PDFs](https://drive.google.com/file/d/1P2rAnJ25T9Vf76nyLDC9CbS8yJwHyl4u/view?usp=share_link) and place them in `../corpora/SAED100/pdf`, for example.
 1. Convert them to text with [ScienceParseApp](https://github.com/clulab/pdf2txt/blob/main/src/main/scala/org/clulab/pdf2txt/apps/ScienceParseApp.scala) from the [pdf2txt](https://github.com/clulab/pdf2txt) project.  The most recent update was performed using code from commit [70e559](https://github.com/clulab/pdf2txt/tree/70e559eb46e4540ab0e35e740ee50085b7946f44).  Arguments used were `org.clulab.pdf2txt.apps.ScienceParseApp -in ../corpora/SAED100/pdf -out ../corpora/SAED100/txt -case`.  Case is not corrected here.
 1. On the text files, run [ConditionalCaseMultipleFileApp](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/ConditionalCaseMultipleFileApp.scala) from this [habitus](https://github.com/clulab/habitus) project, possibly from commit [5b843b](https://github.com/clulab/habitus/tree/5b843b9bff90316b8d1c7378b75c2c2da5389c26): `org.clulab.habitus.apps.ConditionalCaseMultipleFileApp ../corpora/SAED100/txt`   This converts each text file to two files, one with name ending in `.txt.preserved` and another in `.txt.restored`.  We're interested in the latter.  So far these are all still text files, but they have been tokenized.
 1. From this same project, run [LexiconNerMultipleFile](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/entitynetworks/LexiconNerMultipleFile.scala) `org.clulab.habitus.entitynetworks.LexiconNerMultipleFile ../corpora/SAED100/txt .txt.restored`.  This annotates all the sentences from the case-corrected text files and outputs them in tab-separated files containing the words and entities (in BIO notation).  Sentences are separated by blank lines in files with the extension `.txt.restored.out`.
@@ -40,11 +51,3 @@ These are the steps needed to update the Named Entity Recognition (NER) based on
 1. In `RStudio` open [animate_importance.Rmd](https://github.com/picsolab/Habitus-SRE/blob/main/animate_importance.Rmd) and run all cells.  An error analysis should be produced in files `error_analysis/baseline_non_entities.csv`, `error_analysis/baseline_pred_all.csv`, `error_analysis/coranking_non_entities.csv`, and `error_analysis/coranking_pred_all.csv`.  For us, the first is the pertinent one.
 1. Finally, switch back to this [habitus](https://github.com/clulab/habitus) project and run [ExportNamedEntities2App](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/ExportNamedEntities2App.scala) on the file `error_analysis/baseline_non_entities.csv` and the directory of `.txt.restored.out` files to produce `SAED100.conll` for training.  Depending your directory structure, the command arguments to the App may be `../corpora/SAED100/baseline_non_entities.csv ../corpora/SAED100/txt ../corpora/SAED100/SAED100.conll`.  The files `SAED100.conll` and `SAED100.conll.uncorrected` should be produced.
 
-
-| Stage | File | Notes |
-| --: | --- | --- |
-| 2 | [SAED100.txt.zip](https://drive.google.com/file/d/13vGcUYFw0zhMdbIkd9vlD9SewHS4f4q1/view?usp=sharing) | Text files after conversion from PDF |
-| 4 | [SAED100.out.zip](https://drive.google.com/file/d/1QWgcjI_xXQ-Hd97dE_FrX7_IaPxZqdDf/view?usp=sharing) | Annotated files with named entities and all sentences |
-| 13 | [baseline_non_entities.csv](https://drive.google.com/file/d/10egvhkGyHD_as0Y4Ul2EZs6KkyscnCeD/view?usp=sharing) | List of non-entities |
-| 14 | [SAED100.conll.uncorrected](https://drive.google.com/file/d/1jafrepHKQ1IXHA3oJ5SHwMe3JPC_KRgk/view?usp=sharing) | Single annotated file in CONLL format with only sentences needing correction |
-| 14 | [SAED100.conll](https://drive.google.com/file/d/1e_Vcueai6RMAcxCdZC1k38_Y260A-h7L/view?usp=sharing) | The same with the actual corrections for retraining |
