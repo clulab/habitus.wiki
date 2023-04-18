@@ -42,19 +42,18 @@ In the browser you should see
 ![image](https://user-images.githubusercontent.com/8679738/231892832-6e57d7ba-5ba0-487a-9060-c07c07522f4c.png)
 
 If no beliefs have previously been processed, you'll need to click on "Update beliefs", specify one of the beliefs files mentioned earlier, and click the "Ready!" button.
-
 ![image](https://user-images.githubusercontent.com/8679738/231893345-98f45377-68d2-4f96-a6f6-8626aaf53aa8.png)
 
-The program will copy the beliefs file to the `process_files` directory as `beliefs.tsv`, calculate an embeddings value for each belief, and then write the vectors to `beliefs_vectors.txt`.
+The program will copy the beliefs file to the `process_files` directory as `beliefs.tsv`, calculate an embeddings value for each belief (hence the need for the glove file), and then write the vectors to `beliefs_vectors.txt`.
 
 ![image](https://user-images.githubusercontent.com/8679738/231894430-2e585984-1c4a-4e32-8f2e-17670333d803.png)
 
-You should now have these three files in `process_files`, in addition to others:
+If everything worked out, beliefs are now available to the grid.  Back in the gallery, one could select the example grid and work with that.  However, the corpus for that grid is unrelated to that of the beliefs and the results may not be useful.  Instead, it would be better to create a grid from the documents of the experiment.  To do that, click on "Upload or update corpus" and in the blanks fill in `corpus.csv` and `row_labels_harvest.csv`.
 
-![image](https://user-images.githubusercontent.com/8679738/231894624-1d9519a4-3e2a-4f94-ba43-c8f2b462a720.png)
+![image](https://user-images.githubusercontent.com/8679738/232684607-6c2f3637-037b-42fe-b787-68aa73c62deb.png)
 
-Go back to the gallery and work with a grid such as the example provided.  Each time a sentence is clicked, both the context and the best-matching beliefs will be shown.  The text of the context sentence will be converted into a vector and then the 5 nearest belief vectors are found and the corresponding beliefs displayed.
+If that works out, after a some time, the grid should appear.  After a cell and a sentence have been selected, the beliefs should appear to the right of the context.
 
-![image](https://user-images.githubusercontent.com/8679738/231895078-63854f2e-a5aa-4e4f-bf4d-3459867155bf.png)
+![image](https://user-images.githubusercontent.com/8679738/232685108-02e02d50-96c0-4ee4-87b8-3078bd1b6d32.png)
 
-The beliefs only need to be updated if a different file of beliefs needs to be processed.  It does take some time to read the glove file before the first grid can be displayed.  That should only need to happen once per session.
+The beliefs only need to be updated when a different file of beliefs is to be used (e.g., a different one of the five so far provided).  Previously used beliefs in `process_files` will be overwritten when this happens.  It does take some time to read the glove file before the first grid can be displayed.  That should only need to happen once per session, either when the beliefs are updated, a new grid is created, or an existing grid is selected.
