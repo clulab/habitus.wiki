@@ -1,15 +1,31 @@
-A version of the [Grid](https://github.com/Allegra-Cohen/grid) is now available that supports beliefs!  It is yet not part of the main branch yet, but is in the [gridBeliefs](https://github.com/Allegra-Cohen/grid/tree/gridBeliefs) branch.  If you already have a working installation of the grid, there are just a few extra steps necessary to work with beliefs, assuming that you have a beliefs file on hand. Just now there are only a few available.  Check with habitus team members to see how to get a copy.
+A version of the [Grid](https://github.com/Allegra-Cohen/grid) is now available that supports beliefs!  It is yet not part of the main branch, but is in the [gridBeliefs](https://github.com/Allegra-Cohen/grid/tree/gridBeliefs) branch.  If you already have a working installation of the grid, itself a fairly complicated [procedure](https://github.com/Allegra-Cohen/grid/blob/main/README.md), there are just a few extra steps necessary to work with beliefs:
 
-![image](https://user-images.githubusercontent.com/8679738/231885317-c68b9f98-fa14-4e3b-8956-507348e4d5f0.png)
+You need a beliefs file.  A [collection](https://arizona.app.box.com/folder/203818128638) has been placed at Box.  They were created with different confidence levels and we're still deciding what the optimum value is.  You only need one of the files.  Remember where you put it, because it will need to be processed before use.
+
+* senegal_hr_queries_beliefs_70conf_with_metadata.tsv
+* senegal_hr_queries_beliefs_80conf_with_metadata.tsv
+* senegal_hr_queries_beliefs_90conf_with_metadata.tsv
+* senegal_hr_queries_beliefs_95conf_with_metadata.tsv
+* senegal_hr_queries_beliefs_any_conf_with_metadata.tsv
 
 You'll need the new code:
 ```sh
+git pull
 git checkout gridBeliefs
 ```
 
+Although you can work with any grid corpus, the one we are most familiar with and the one most closely related to documents used to collect beliefs, is the collection about harvest in the Senegal River Valley.  The related [files](https://arizona.app.box.com/folder/203821133211) have also been placed at Box.  They need to be copied to the subdirectory `process_files`.
+
+* cleaned_corpus
+* cleaned_corpus_doc_distances_lem.npy
+* cleaned_corpus_doc_vecs_lem.json
+* cleaned_corpus.csv
+* corpus.csv
+* row_labels_harvest.csv
+
 If you've been running the grid without yet needing the glove embeddings, you may not have them and not know it.  `glove.6B.300d.txt` should be in the directory `process_files`.  Follow [instructions](https://github.com/Allegra-Cohen/grid/blob/gridBeliefs/README.md) for obtaining the embeddings.  The file will be read with `gensim`.  Unfortunately, that library has changed some recently and either the embeddings file or the grid code may not match what you have.  In [requirements.pip](https://github.com/Allegra-Cohen/grid/blob/gridBeliefs/habitus_ui_interface-main/requirements.pip) `gensim` has just been updated to version 4.3.0.  Other versions may cause problems.
 
-Start the Python code in one terminal window like normal:
+After all these prerequisites are in place, start the Python code in one terminal window like normal:
 ```sh
 cd habitus_ui_interface-main
 python3 -m uvicorn --reload main2:app
