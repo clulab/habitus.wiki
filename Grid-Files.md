@@ -1,4 +1,4 @@
-As described in the [official documentation](https://github.com/Allegra-Cohen/grid/blob/main/README.md), there are two sets of files found in the Grid's `process_files` directory.  One set has to do with the corpus as a whole, containing all the texts, vectors, distances, etc.  The other set relates to each specific grid and includes column names, cell locations, and the like.  This page explains in detail how to create the files and what is in them.  The process actually begins outside of the `process_files` directory with what we'll call "input files" containing the texts that should appear in the Grid, so we'll start there first.
+As described in the [official documentation](https://github.com/Allegra-Cohen/grid/blob/main/README.md), there are two sets of files found in the Grid's `process_files` directory.  One set has to do with each loaded corpus, containing all the texts, vectors, distances, etc. of the corpus.  The other set relates to each specific grid and includes column names, cell locations, and the like.  This page explains in detail how to create these files and what is in them.  The process actually begins outside of the `process_files` directory with what we'll call "input files" containing the texts that should appear in the Grid, so we'll start there first.
 
 ## Input Files
 
@@ -32,7 +32,7 @@ Input files are converted into per corpus files by a process that begins with th
 
 ![image](https://github.com/clulab/habitus/assets/8679738/f99eaa8c-65df-4362-b209-625a6c00befc)
 
-Click on "Upload or update corpus" and enter the path to your collection of input files.  Include a trailing slash on the path.  It may be easiest to use an absolute path, but it is not required.  Click the "Ready!" button.  If the operation is successful, positive messages should appear below the button. 
+Click on "Upload or update corpus" and enter the path to the directory containing your collection of input files.  Include a trailing slash on the path.  It may be easiest to use an absolute path, but it is not required.  Click the "Ready!" button.  If the operation is successful, positive messages should appear below the button. You'll need the names of the corpus and row label files later, so make note of them.
 
 ![image](https://github.com/clulab/habitus/assets/8679738/cfeb5c68-62ad-44a2-b282-cd9cfa860cf9)
 
@@ -110,15 +110,15 @@ The next step is to use the corpus to generate a grid.  For that, return to the 
 
 ![image](https://github.com/clulab/habitus/assets/8679738/89bc48c4-9e05-4707-95c6-0c714997abfb)
 
-If it all works, you should soon see the grid.  However, the per grid files will not yet have been saved.  To do that, you need to click on the diskette icon in the upper right corner of the browser window.
+If it all works, you should soon see a grid.  However, the per grid files will not yet have been saved.  To do that, you need to click on the diskette icon in the upper right corner of the browser window.
 
 ![image](https://github.com/clulab/habitus/assets/8679738/80143011-671b-4ad2-9011-bf83d0e8c7a4)
 
-Now there should be five additional files in the `process_files` directory.  Their names are based on the grid name that was used.
+Now there should be five additional files in the `process_files` directory.  Their names are based on the grid name that was used, here "Expert Grid".
 
 ![image](https://github.com/clulab/habitus/assets/8679738/48d32e01-0919-4b94-b146-efc9413661e6)
 
-[Expert Grid_specs.csv](https://github.com/clulab/habitus/files/11500794/Expert.Grid_specs.csv) contains the roadmap that connects the grid to its corpus.  The existence of this file will trigger grid's appearance in the Gallery's list of grids as shown at the end of this page.
+[Expert Grid_specs.csv](https://github.com/clulab/habitus/files/11500794/Expert.Grid_specs.csv) contains the roadmap that connects the grid to its corpus.  The existence of this file will trigger a grid's appearance in the Gallery's list of grids as shown at the bottom of this page.
 ```
 ,anchor,row_filename,corpus,filename
 0,expert,Expert Interviews_row_labels,cleaned_Expert Interviews,Expert Grid
@@ -138,7 +138,7 @@ Now there should be five additional files in the `process_files` directory.  The
 8,8. Sentence 3 from Expert A is about economy.,sentence expert economy,True,False,False,True
 ```
 
-[Expert Grid_cells.csv](https://github.com/clulab/habitus/files/11500846/Expert.Grid_cells.csv) contains information on a per cell basis, recording things like the row, col and whether it is frozen or not.
+[Expert Grid_cells.csv](https://github.com/clulab/habitus/files/11500846/Expert.Grid_cells.csv) contains information on a per cell basis, recording things like the row, column, text, and whether it is frozen or not.
 ```
 ,row,col,frozen_col,readable,seeded_doc
 0,Expert A,grain | sentence,False,6. Sentence 1 from Expert A is about grain.,False
@@ -175,13 +175,13 @@ Now there should be five additional files in the `process_files` directory.  The
 8,"['sentence', 'expert', 'economy']"
 ```
 
-[Expert Grid_vectors.csv](https://github.com/clulab/habitus/files/11500828/Expert.Grid_vectors.csv) is a large file containing vectors.  It is too large to reproduce here.  Neither of these last two files is especially used by the program.  They are side-effects of grid processing.
+[Expert Grid_vectors.csv](https://github.com/clulab/habitus/files/11500828/Expert.Grid_vectors.csv) is a large file containing vectors, too large to reproduce here.  Neither of these last two files is especially used by the program.  They are side-effects of grid processing.
 
-If you now return to the Gallery, you should see the new grid added to the collection.  Clicking on the link should return you to the last saved version.
+If you now return to the Gallery, you should see the new grid added to the collection.  Clicking on its link should return you to the last saved version.
 
 ![image](https://github.com/clulab/habitus/assets/8679738/2c9d03be-52ed-4b2e-8c7e-2a197fcf9f5d)
 
-
+Happy gridding!
 
 
 
