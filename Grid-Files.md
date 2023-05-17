@@ -104,6 +104,88 @@ The process should result in five files having been added to the `process_files`
 
 Finally, [cleaned_Expert Interviews_doc_vecs_lem.json](https://github.com/clulab/habitus/files/11500556/cleaned_Expert.Interviews_doc_vecs_lem.json.txt) contains all the vectors in json format.  Although the file contains text, even for this small corpus it is too long to reproduce here.
 
-
-
 ## Per Grid Files
+
+The next step is to use the corpus to generate a grid.  For that, return to the Gallery view and click on "Create new Grid!", which should bring up a new dialog with four questions.  The answers to the first two questions about the corpus and row labels can be taken from the values displayed by the dialog from the previous step.  They are again derived from `[your_corpus_name]`.  The other two questions are answered here with example responses so that the files that will result match what is shown here.  Click the "Ready!" button 
+
+![image](https://github.com/clulab/habitus/assets/8679738/89bc48c4-9e05-4707-95c6-0c714997abfb)
+
+If it all works, you should soon see the grid.  However, the per grid files will not yet have been saved.  To do that, you need to click on the diskette icon in the upper right corner of the browser window.
+
+![image](https://github.com/clulab/habitus/assets/8679738/80143011-671b-4ad2-9011-bf83d0e8c7a4)
+
+Now there should be five additional files in the `process_files` directory.  Their names are based on the grid name that was used.
+
+![image](https://github.com/clulab/habitus/assets/8679738/48d32e01-0919-4b94-b146-efc9413661e6)
+
+[Expert Grid_specs.csv](https://github.com/clulab/habitus/files/11500794/Expert.Grid_specs.csv) contains the roadmap that connects the grid to its corpus.  The existence of this file will trigger grid's appearance in the Gallery's list of grids as shown at the end of this page.
+```
+,anchor,row_filename,corpus,filename
+0,expert,Expert Interviews_row_labels,cleaned_Expert Interviews,Expert Grid
+```
+
+[Expert Grid_documents.csv](https://github.com/clulab/habitus/files/11500775/Expert.Grid_documents.csv) is very similar to `Expert Interviews_row_labels.csv`.
+```
+,readable,stripped,Expert A,Expert B,Expert C,all
+0,0. Sentence 1 from Expert B is about livestock.,sentence expert b livestock,False,True,False,True
+1,1. Sentence 2 from Expert B is about irrigation.,sentence expert b irrigation,False,True,False,True
+2,2. Sentence 3 from Expert B is about finance.,sentence expert b finance,False,True,False,True
+3,3. Sentence 1 from Expert C is about galamsey.,sentence expert c galamsey,False,False,True,True
+4,4. Sentence 2 from Expert C is about machinery.,sentence expert c machinery,False,False,True,True
+5,5. Sentence 3 from Expert C is about transportation.,sentence expert c transportation,False,False,True,True
+6,6. Sentence 1 from Expert A is about grain.,sentence expert grain,True,False,False,True
+7,7. Sentence 2 from Expert A is about rainfall.,sentence expert rainfall,True,False,False,True
+8,8. Sentence 3 from Expert A is about economy.,sentence expert economy,True,False,False,True
+```
+
+[Expert Grid_cells.csv](https://github.com/clulab/habitus/files/11500846/Expert.Grid_cells.csv) contains information on a per cell basis, recording things like the row, col and whether it is frozen or not.
+```
+,row,col,frozen_col,readable,seeded_doc
+0,Expert A,grain | sentence,False,6. Sentence 1 from Expert A is about grain.,False
+1,Expert A,economy | sentence,False,8. Sentence 3 from Expert A is about economy.,False
+2,Expert A,rainfall | sentence,False,7. Sentence 2 from Expert A is about rainfall.,False
+3,Expert B,sentence | c,False,0. Sentence 1 from Expert B is about livestock.,False
+4,Expert B,sentence | c,False,1. Sentence 2 from Expert B is about irrigation.,False
+5,Expert B,sentence | c,False,2. Sentence 3 from Expert B is about finance.,False
+6,Expert C,sentence | c,False,3. Sentence 1 from Expert C is about galamsey.,False
+7,Expert C,sentence | c,False,4. Sentence 2 from Expert C is about machinery.,False
+8,Expert C,sentence | c,False,5. Sentence 3 from Expert C is about transportation.,False
+9,all,grain | sentence,False,6. Sentence 1 from Expert A is about grain.,False
+10,all,economy | sentence,False,8. Sentence 3 from Expert A is about economy.,False
+11,all,rainfall | sentence,False,7. Sentence 2 from Expert A is about rainfall.,False
+12,all,sentence | c,False,0. Sentence 1 from Expert B is about livestock.,False
+13,all,sentence | c,False,1. Sentence 2 from Expert B is about irrigation.,False
+14,all,sentence | c,False,2. Sentence 3 from Expert B is about finance.,False
+15,all,sentence | c,False,3. Sentence 1 from Expert C is about galamsey.,False
+16,all,sentence | c,False,4. Sentence 2 from Expert C is about machinery.,False
+17,all,sentence | c,False,5. Sentence 3 from Expert C is about transportation.,False
+```
+
+[Expert Grid_tokens.csv](https://github.com/clulab/habitus/files/11500814/Expert.Grid_tokens.csv) keeps track of each sentence's tokens.
+```
+,tokens
+0,"['sentence', 'expert', 'b', 'livestock']"
+1,"['sentence', 'expert', 'b', 'irrigation']"
+2,"['sentence', 'expert', 'b', 'finance']"
+3,"['sentence', 'expert', 'c', 'galamsey']"
+4,"['sentence', 'expert', 'c', 'machinery']"
+5,"['sentence', 'expert', 'c', 'transportation']"
+6,"['sentence', 'expert', 'grain']"
+7,"['sentence', 'expert', 'rainfall']"
+8,"['sentence', 'expert', 'economy']"
+```
+
+[Expert Grid_vectors.csv](https://github.com/clulab/habitus/files/11500828/Expert.Grid_vectors.csv) is a large file containing vectors.  It is too large to reproduce here.  Neither of these last two files is especially used by the program.  They are side-effects of grid processing.
+
+If you now return to the Gallery, you should see the new grid added to the collection.  Clicking on the link should return you to the last saved version.
+
+![image](https://github.com/clulab/habitus/assets/8679738/2c9d03be-52ed-4b2e-8c7e-2a197fcf9f5d)
+
+
+
+
+
+
+ 
+
+
