@@ -2,7 +2,7 @@ As described in the [official documentation](https://github.com/Allegra-Cohen/gr
 
 ## Input Files
 
-The Grid takes as raw materials a collection of (text or convertible to text) files (documents) within a single directory (folder) which can be processed by the Grid's backend when it is provided with the path to that directory.  This documentation will use an example the directory `Expert Interviews` located somewhere outside the location of existing Grid files.
+The Grid takes as raw materials a collection of (text or convertible to text) files (documents) within a single directory (folder) which can be processed by the Grid's backend when it is provided with the path to that directory.  This documentation will use an example directory, `Expert Interviews`, located somewhere outside the location of existing Grid files.
 
 ![image](https://github.com/clulab/habitus/assets/8679738/e4910ddf-ef06-484e-8fec-04ae6ce3a0f9)
 
