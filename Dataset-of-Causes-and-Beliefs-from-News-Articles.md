@@ -24,8 +24,7 @@ News articles were collected from eight sources.  Each source first presents an 
 * [GhanaWeb](https://www.ghanaweb.com/)+
 * [Happy FM](https://www.happyghana.com/)
 
-*The output format of the index pages for this site seems to have changed recently so that no articles were collected.
-
+*The output format of the index pages for this site seems to have changed recently so that no articles were collected.<br>
 +The search function at this site broke during data collection so that only articles about gold were collected.
 
 Both of the problems identified above are in the process of being addressed.
@@ -46,16 +45,20 @@ These counts are still being collected and updated, but some are filled in to pr
 
 | Description | Count |
 | --- | --: |
-| Articles identified | 29667 |
-| Articles downloaded | 27453 |
-| Articles processed by Eidos | 27446 |
+| Search matches | 29667 |
+| Articles downloaded* | 27453 |
+| Articles processed by Eidos+ | 27446 |
 | Sentences | 523560 |
-| Causal statements | |
-| Beliefs | |
+| Causal sentences | 35367 |
+| Belief sentences | 47066 |
+| Sentence both causal and belief | 4416 |
+
+*The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.<br>
++Some articles could not be read because of a bug in the processing of holidays.
 
 The articles identified, before deduplication, were distributed across search terms as such:
 
-| Search term | Count |
+| Search Term | Count |
 | --- | --: |
 | galamsey | 3606 |
 | gold | 9863 |
