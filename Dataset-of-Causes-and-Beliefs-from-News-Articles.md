@@ -1,28 +1,28 @@
 ## Introduction
 
-A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/50oi6g7l8c1rt7poxychbgha3uvnmmbq) that can be further analyzed, and this documentation, particularly description of the [columns](), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
+A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/50oi6g7l8c1rt7poxychbgha3uvnmmbq) that can be further analyzed, and this documentation, particularly description of the [columns](#columns), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
 
 ## Pipeline
 
 Several pieces of software need to work together to get articles from their source, through various analyses, and to the resulting dataset.  Here is a brief roadmap of what happens to get that done.
 
-* [Scrape articles](scraper) - This habitus subproject is used to download news articles.  There are six stages involving the downloading and then scraping of html files for an initial search, the returned index of articles, and then the articles themselves.  The result of this stage is a collection of JSON files in which the URL, title, dateline, byline, and text of articles has been captured.
-* [Write causes](Step1OutputEidos) - Causal relations are identified by [Eidos](), which is run on all of the scraped JSON files.  The process is fairly lengthy, so descriptions of the relations are written out to JSONLD files for use in the next stage, which is fairly flexible and can present the results in many ways when re-run.
-* [Read causes](Step2InputEidos) - The causes recorded in all the JSONLD files are read back in and reorganized into table form with the hierarchy of documents, sentences, and causal events flattened so that the texts and other properties of causes and effects can be enumerated.
-* [Add beliefs and locations](tpi_main.py) - Each sentence in the table is then run through belief and location stages which classify sentences as expressing a belief or not and identify any locations involved.  The results are added to the final version of the dataset.
+* [Scrape articles](https://github.com/clulab/habitus/tree/main/scraper) - This habitus subproject is used to download news articles.  There are six stages involving the downloading and then scraping of html files for an initial search, the returned index of articles, and then the articles themselves.  The result of this stage is a collection of JSON files in which the URL, title, dateline, byline, and text of articles has been captured.
+* [Write causes](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step1OutputEidos.scala) - Causal relations are identified by [Eidos](https://github.com/clulab/eidos), which is run on all of the scraped JSON files.  The process is fairly lengthy, so descriptions of the relations are written out to JSONLD files for use in the next stage, which is fairly flexible and can present the results in many ways when re-run.
+* [Read causes](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step2InputEidos.scala) - The causes recorded in all the JSONLD files are read back in and reorganized into table form with the hierarchy of documents, sentences, and causal events flattened so that the texts and other properties of causes and effects can be enumerated.
+* [Add beliefs and locations](https://github.com/clulab/habitus/blob/main/belief_pipeline/tpi_main.py) - Each sentence in the table is then run through belief and location stages which classify sentences as expressing a belief or not and identify any locations involved.  The results are added to the final version of the dataset.
 
 ## Sources
 
-News articles were collected from eight sources.  Each source first presents an index of search results with some number of articles listed on each index page.  The number of articles per index page differs between sources as does the maximum number of index pages that will be shown.  That may be limited by the number of articles, the quality of the matches, or just some maximum.  Up to 100 pages of index results were collected from each source for this dataset.  It is not clear how the articles are sorted.  It can't be ruled out that date has an effect so that having more recent articles does not necessarly mean recent interest in a topic.  Here are the sources:
+News articles were collected from eight sources.  Each source first presents an index of search results with some number of articles listed on each index page.  The number of articles per index page differs between sources as does the maximum number of index pages that will be shown.  That may be limited by the number of articles, the quality of the matches, or just some maximum.  Up to 100 pages of index results were collected from each source for this dataset.  It is not clear how the articles are sorted.  It can't be ruled out that date has an effect so that having more recent articles does not necessarily mean recent interest in a topic.  Here are the sources:
 
-* [3News](3news.com)*
-* [Adom Online](www.adomonline.com)
-* [The Chronicle](thechronicle.com.gh)
-* [CITI FM](citifmonline.com)
-* [e.tv ghana](www.etvghana.com)
-* [Ghana News Agency](gna.org.gh)
-* [GhanaWeb](www.ghanaweb.com)+
-* [Happy FM](www.happyghana.com)
+* [3News](https://3news.com/)*
+* [Adom Online](https://www.adomonline.com/)
+* [The Chronicle](https://thechronicle.com.gh/)
+* [CITI FM](https://citifmonline.com/)
+* [e.tv ghana](https://www.etvghana.com/)
+* [Ghana News Agency](https://gna.org.gh/)
+* [GhanaWeb](https://www.ghanaweb.com/)+
+* [Happy FM](https://www.happyghana.com/)
 
 *The output format of the index pages for this site seems to have changed recently so that no articles were collected.
 
@@ -66,10 +66,10 @@ The dataset contains quite a few columns.  Several are intended to address the T
 * **causal** - A boolean to indicate whether the sentence includes a causal relation.
 * **causalIndex** - A sentence can contain multiple causal relations, so each is numbered and listed separately, with each of the preceding columns duplicated.
 * **negationCount** - A boolean to indicate whether the relation is negated.  That would mean, for example, that it didn't apply or happen.
-* **causeIncCount** - The number of phrases indicating that the cause increased or that there is more of it.  They include words such as accelerate, boost, promote, and strengthen.  They are called [increase_triggers]().
-* **causeDecCount** - The number of phrases indicating that the cause decreased or that there is less of it.  They include words such as abate, curtail, decrease, and prohibit.  They are called [decrease_triggers]().
-* **causePosCount** - The number of phrases indicating that the cause is positive [positive_affect_triggers or noncausal_positive_affect_triggers]().  Words to that end include aide, ease, relieve, better, and good.
-* **causeNegCount** - The number of phrases indicating that the cause is negative [negative]().  Words to that end include challenge, threaten, and worse.
+* **causeIncCount** - The number of phrases indicating that the cause increased or that there is more of it.  They include words such as accelerate, boost, promote, and strengthen.  They are called [increase_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L1).
+* **causeDecCount** - The number of phrases indicating that the cause decreased or that there is less of it.  They include words such as abate, curtail, decrease, and prohibit.  They are called [decrease_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L68).
+* **causePosCount** - The number of phrases indicating that the cause is positive [positive_affect_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L177).  Words to that end include aide, ease, relieve, better, and good.
+* **causeNegCount** - The number of phrases indicating that the cause is negative [negative_affect_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L191).  Words to that end include challenge, threaten, and worse.
 * **effectIncCount** - As causeIncCount, but for the effect. 
 * **effectDecCount** - As causeDecCount, but for the effect.
 * **effectPosCount** - As causePosCount, but for the effect.
@@ -89,5 +89,5 @@ If causal is false, then columns for causalIndex, negationCount, causeIncCount, 
 
 Some files are borrowed from other projects:
 
-* [belief model]() - The model should be downloaded automatically when needed, but it can also be done in advance.
-* [locations file](GH.tsv) - This is small enough to include with the source code.
+* [belief model](https://huggingface.co/maxaalexeeva/belief-classifier_mturk_unmarked-trigger_bert-base-cased_2023-4-26-0-34) - The model should be downloaded automatically when needed, but it can also be done in advance.
+* [locations file](https://github.com/clulab/habitus/blob/main/belief_pipeline/GH.tsv) - This is small enough to include with the source code.
