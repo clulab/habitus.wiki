@@ -1,6 +1,6 @@
 ## Introduction
 
-A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset]() that can be further analyzed, and this documentation, particularly description of the [columns](), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
+A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/50oi6g7l8c1rt7poxychbgha3uvnmmbq) that can be further analyzed, and this documentation, particularly description of the [columns](), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
 
 ## Pipeline
 
@@ -87,7 +87,7 @@ If causal is false, then columns for causalIndex, negationCount, causeIncCount, 
 
 ## Materials
 
-Some models and data files are needed but not included in the source code because of their size:
+Some files are borrowed from other projects:
 
-* [belief model]()
-* [locations file]()
+* [belief model]() - The model should be downloaded automatically when needed, but it can also be done in advance.
+* [locations file](GH.tsv) - This is small enough to include with the source code.
