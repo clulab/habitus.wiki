@@ -56,16 +56,16 @@ These counts are still being collected and updated, but some are filled in to pr
 
 ## Columns
 
-The dataset contains quite a few columns.  Several are intended to address the TPI use case in which causes and effect can be increasing or decreasing.
+The dataset contains quite a few columns.  Several are intended to address the TPI use case in which causes and effects can be increasing or decreasing.
 
-* **url** - The url from which the article was downloaded.
+* **url** - The URL from which the article was downloaded.
 * **terms** - The term (or terms separated by a space) which led to the page.  Articles are deduplicated per source on matching URLs.
 * **date** - The dateline from the article, if available.  No attempt has yet been made to canonicalize dates.  They are taken as is from the articles.
 * **sentenceIndex** - The index of each sentence per article as tokenized by Eidos.
 * **sentence** = The text of the sentence.  Line feeds and tabs have been replaced with spaces to make the tsv file easier to read.
-* **causal** - A boolean to indicate whether the sentence includes a causal relation.
+* **causal** - A Boolean to indicate whether the sentence includes a causal relation.
 * **causalIndex** - A sentence can contain multiple causal relations, so each is numbered and listed separately, with each of the preceding columns duplicated.
-* **negationCount** - A boolean to indicate whether the relation is negated.  That would mean, for example, that it didn't apply or happen.
+* **negationCount** - A Boolean to indicate whether the relation is negated.  That would mean, for example, that it didn't apply or happen.
 * **causeIncCount** - The number of phrases indicating that the cause increased or that there is more of it.  They include words such as accelerate, boost, promote, and strengthen.  They are called [increase_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L1).
 * **causeDecCount** - The number of phrases indicating that the cause decreased or that there is less of it.  They include words such as abate, curtail, decrease, and prohibit.  They are called [decrease_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L68).
 * **causePosCount** - The number of phrases indicating that the cause is positive [positive_affect_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L177).  Words to that end include aide, ease, relieve, better, and good.
@@ -76,7 +76,7 @@ The dataset contains quite a few columns.  Several are intended to address the T
 * **effectNegCount** - As causeNegCount, but for the effect.
 * **causeText** - The text of the cause.
 * **effectText** - The text of the effect.
-* **belief** - A boolean indicating whether the sentence (with possible help from the previous sentence if something like "they" or "this" needs to be resolved) contains a belief.
+* **belief** - A Boolean indicating whether the sentence (with possible help from the previous sentence if something like "they" or "this" needs to be resolved) contains a belief.
 * **sent_locs** - The geophysical location mentioned in the sentence, if any.  This location and the next are comma-separated lists of some region and then in parentheses the latitude and longitude associated with the region: for example, Abronye (7.69381, -1.9091), Efuanta (5.28527, -2.00557).
  
 * **context_locs** - Locations mentioned within the previous or next three sentences around the belief.
