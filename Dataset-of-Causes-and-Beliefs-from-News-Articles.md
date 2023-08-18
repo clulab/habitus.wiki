@@ -36,8 +36,8 @@ Both of the problems identified above are in the process of being addressed.
 Only very simple search terms were used.  It is not known to what extent any kind of operators are supported or even what happens if spaces are used in the search.  GhanaWeb does offer some settings, but they didn't seem to work at the time.  Gold often matched in the context of sporting events, but there wasn't an obvious way to prevent that.  These search terms were used:
 
 * galamsey
-* mining
 * gold
+* mining
 * price
 
 ## Counts
@@ -46,13 +46,21 @@ These counts are still being collected and updated, but some are filled in to pr
 
 | Description | Count |
 | --- | --: |
-| Articles identified | |
+| Articles identified | 29667 |
 | Articles downloaded | 27453 |
 | Articles processed by Eidos | 27446 |
 | Sentences | 523560 |
 | Causal statements | |
 | Beliefs | |
 
+The articles identified, before deduplication, were distributed across search terms as such:
+
+| Search term | Count |
+| --- | --: |
+| galamsey | 3606 |
+| gold | 9863 |
+| mining | 7566 |
+| price | 8632 |
 
 ## Columns
 
