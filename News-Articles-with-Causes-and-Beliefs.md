@@ -1,47 +1,93 @@
 ## Introduction
 
-## Counts
-
-Number of files tried
-Number downloaded
-Number processed by eidos
-Number of sentences
-Number of causes
-Number of beliefs
-Number of both?
+A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset]() that can be further analyzed, and this documentation, particularly description of the [columns](), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
 
 ## Pipeline
 
-* scraper
-    * parts
-* output eidos
-* input eidos
-* tpi_main.py
+Several pieces of software need to work together to get articles from their source, through various analyses, and to the resulting dataset.  Here is a brief roadmap of what happens to get that done.
+
+* [Scrape articles](scraper) - This habitus subproject is used to download news articles.  There are six stages involving the downloading and then scraping of html files for an initial search, the returned index of articles, and then the articles themselves.  The result of this stage is a collection of JSON files in which the URL, title, dateline, byline, and text of articles has been captured.
+* [Write causes](Step1OutputEidos) - Causal relations are identified by [Eidos](), which is run on all of the scraped JSON files.  The process is fairly lengthy, so descriptions of the relations are written out to JSONLD files for use in the next stage, which is fairly flexible and can present the results in many ways when re-run.
+* [Read causes](Step2InputEidos) - The causes recorded in all the JSONLD files are read back in and reorganized into table form with the hierarchy of documents, sentences, and causal events flattened so that the texts and other properties of causes and effects can be enumerated.
+* [Add beliefs and locations](tpi_main.py) - Each sentence in the table is then run through belief and location stages which classify sentences as expressing a belief or not and identify any locations involved.  The results are added to the final version of the dataset.
 
 ## Sources
 
-# citifmonline.com
-* www.etvghana.com
-* www.ghanaweb.com (only for search term gold)
-* gna.org.gh
-* www.happyghana.com
-* thechronicle.com.gh
-* 3news.com
-* www.adomonline.com
+News articles were collected from eight sources.  Each source first presents an index of search results with some number of articles listed on each index page.  The number of articles per index page differs between sources as does the maximum number of index pages that will be shown.  That may be limited by the number of articles, the quality of the matches, or just some maximum.  Up to 100 pages of index results were collected from each source for this dataset.  It is not clear how the articles are sorted.  It can't be ruled out that date has an effect so that having more recent articles does not necessarly mean recent interest in a topic.  Here are the sources:
+
+* [3News](3news.com)*
+* [Adom Online](www.adomonline.com)
+* [The Chronicle](thechronicle.com.gh)
+* [CITI FM](citifmonline.com)
+* [e.tv ghana](www.etvghana.com)
+* [Ghana News Agency](gna.org.gh)
+* [GhanaWeb](www.ghanaweb.com)+
+* [Happy FM](www.happyghana.com)
+
+*The output format of the index pages for this site seems to have changed recently so that no articles were collected.
+
++The search function at this site broke during data collection so that only articles about gold were collected.
+
+Both of the problems identified above are in the process of being addressed.
+
 
 ## Search Terms
+
+Only very simple search terms were used.  It is not known to what extent any kind of operators are supported or even what happens if spaces are used in the search.  GhanaWeb does offer some settings, but they didn't seem to work at the time.  Gold often matched in the context of sporting events, but there wasn't an obvious way to prevent that.  These search terms were used:
 
 * galamsey
 * mining
 * gold
 * price
 
+## Counts
+
+These counts are still being collected and updated, but some are filled in to provide at least an order of magnitude.
+
+| Description | Count |
+| --- | --: |
+| Articles identified | |
+| Articles downloaded | 27453 |
+| Articles processed by Eidos | 27446 |
+| Sentences | 523560 |
+| Causal statements | |
+| Beliefs | |
+
+
 ## Columns
+
+The dataset contains quite a few columns.  Several are intended to address the TPI use case in which causes and effect can be increasing or decreasing.
+
+* **url** - The url from which the article was downloaded.
+* **terms** - The term (or terms separated by a space) which led to the page.  Articles are deduplicated per source on matching URLs.
+* **date** - The dateline from the article, if available.  No attempt has yet been made to canonicalize dates.  They are taken as is from the articles.
+* **sentenceIndex** - The index of each sentence per article as tokenized by Eidos.
+* **sentence** = The text of the sentence.  Line feeds and tabs have been replaced with spaces to make the tsv file easier to read.
+* **causal** - A boolean to indicate whether the sentence includes a causal relation.
+* **causalIndex** - A sentence can contain multiple causal relations, so each is numbered and listed separately, with each of the preceding columns duplicated.
+* **negationCount** - A boolean to indicate whether the relation is negated.  That would mean, for example, that it didn't apply or happen.
+* **causeIncCount** - The number of phrases indicating that the cause increased or that there is more of it.  They include words such as accelerate, boost, promote, and strengthen.  They are called [increase_triggers]().
+* **causeDecCount** - The number of phrases indicating that the cause decreased or that there is less of it.  They include words such as abate, curtail, decrease, and prohibit.  They are called [decrease_triggers]().
+* **causePosCount** - The number of phrases indicating that the cause is positive [positive_affect_triggers or noncausal_positive_affect_triggers]().  Words to that end include aide, ease, relieve, better, and good.
+* **causeNegCount** - The number of phrases indicating that the cause is negative [negative]().  Words to that end include challenge, threaten, and worse.
+* **effectIncCount** - As causeIncCount, but for the effect. 
+* **effectDecCount** - As causeDecCount, but for the effect.
+* **effectPosCount** - As causePosCount, but for the effect.
+* **effectNegCount** - As causeNegCount, but for the effect.
+* **causeText** - The text of the cause.
+* **effectText** - The text of the effect.
+* **belief** - A boolean indicating whether the sentence (with possible help from the previous sentence if something like "they" or "this" needs to be resolved) contains a belief.
+* **sent_locs** - The geophysical location mentioned in the sentence, if any.  This location and the next are comma-separated lists of some region and then in parentheses the latitude and longitude associated with the region: for example, Abronye (7.69381, -1.9091), Efuanta (5.28527, -2.00557).
+ 
+* **context_locs** - Locations mentioned within the previous or next three sentences around the belief.
+
+Boolean values are written "True" and "False".
+
+If causal is false, then columns for causalIndex, negationCount, causeIncCount, causeDecCount, causePosCount, causeNegCount, effectIncCount, effectDecCount, effectPosCount, and effectNegCount are empty.  If there are no locations for sent_locs or context_locs, those columns are also empty.
 
 ## Materials
 
-### Code
+Some models and data files are needed but not included in the source code because of their size:
 
-### Models
-
-### Output
+* [belief model]()
+* [locations file]()
