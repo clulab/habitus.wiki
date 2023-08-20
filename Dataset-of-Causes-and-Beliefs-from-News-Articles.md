@@ -15,20 +15,14 @@ Several pieces of software need to work together to get articles from their sour
 
 News articles were collected from eight sources.  Each source first presents an index of search results with some number of articles listed on each index page.  The number of articles per index page differs between sources as does the maximum number of index pages that will be shown.  That may be limited by the number of articles, the quality of the matches, or just some maximum.  Up to 100 pages of index results were collected from each source for this dataset.  It is not clear how the articles are sorted.  It can't be ruled out that date has an effect so that having more recent articles does not necessarily mean recent interest in a topic.  Here are the sources:
 
-* [3News](https://3news.com/)*
+* [3News](https://3news.com/)
 * [Adom Online](https://www.adomonline.com/)
 * [The Chronicle](https://thechronicle.com.gh/)
 * [CITI FM](https://citifmonline.com/)
 * [e.tv ghana](https://www.etvghana.com/)
 * [Ghana News Agency](https://gna.org.gh/)
-* [GhanaWeb](https://www.ghanaweb.com/)+
+* [GhanaWeb](https://www.ghanaweb.com/)
 * [Happy FM](https://www.happyghana.com/)
-
-*The output format of the index pages for this site seems to have changed recently so that no articles were collected.<br>
-+The search function at this site broke during data collection so that only articles about gold were collected.
-
-Both of the problems identified above are in the process of being addressed.
-
 
 ## Search Terms
 
@@ -45,13 +39,13 @@ These counts are still being collected and updated, but some are filled in to pr
 
 | Description | Count |
 | --- | --: |
-| Search matches | 29667 |
-| Articles downloaded* | 27453 |
-| Articles processed by Eidos+ | 27446 |
-| Sentences | 523560 |
-| Causal sentences | 35367 |
-| Belief sentences | 47066 |
-| Sentence both causal and belief | 4416 |
+| Search matches | 36284 |
+| Articles downloaded* | 34065|
+| Articles processed by Eidos+ | 34057 |
+| Sentences | 649435 |
+| Causal sentences | 44631|
+| Belief sentences | 57579 |
+| Sentence both causal and belief | 5431 |
 
 *The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.<br>
 +Some articles could not be read because of a bug in the processing of holidays.
@@ -60,10 +54,24 @@ The articles identified, before deduplication, were distributed across search te
 
 | Search Term | Count |
 | --- | --: |
-| galamsey | 3606 |
-| gold | 9863 |
-| mining | 7566 |
-| price | 8632 |
+| galamsey | 5233 |
+| gold | 10853 |
+| mining | 9566 |
+| price | 10632 |
+
+The search matches were distributed across sources like this:
+
+| Source | Count |
+| --- | --: |
+| 3News | 0 |
+| Adom Online | 0 |
+| The Chronicle | 0 |
+| CITI FM | 0 |
+| e.tv ghana | 0 |
+| Ghana News Agency | 0 |
+| GhanaWeb | 0 |
+| Happy FM | 0 |
+
 
 ## Columns
 
