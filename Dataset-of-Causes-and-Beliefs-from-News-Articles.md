@@ -1,6 +1,6 @@
 ## Introduction
 
-A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/50oi6g7l8c1rt7poxychbgha3uvnmmbq) that can be further analyzed, and this documentation, particularly description of the [columns](#columns), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
+A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal relations and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/72wvlwqye3tm7x2ev15wnwmeb3jh7dul) that can be further analyzed, and this documentation, particularly description of the [columns](#columns), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
 
 ## Pipeline
 
