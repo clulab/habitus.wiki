@@ -63,14 +63,14 @@ The search matches were distributed across sources like this:
 
 | Source | Count |
 | --- | --: |
-| 3News | 0 |
-| Adom Online | 0 |
-| The Chronicle | 0 |
-| CITI FM | 0 |
-| e.tv ghana | 0 |
-| Ghana News Agency | 0 |
-| GhanaWeb | 0 |
-| Happy FM | 0 |
+| 3News | 3907 |
+| Adom Online | 12473 |
+| The Chronicle | 1778 |
+| CITI FM | 3606 |
+| e.tv ghana | 1467 |
+| Ghana News Agency | 6488 |
+| GhanaWeb | 3720 |
+| Happy FM | 2845 |
 
 
 ## Columns
