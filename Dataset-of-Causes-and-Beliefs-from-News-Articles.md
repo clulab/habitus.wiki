@@ -45,7 +45,7 @@ These counts are still being collected and updated, but some are filled in to pr
 | Sentences | 649435 |
 | Causal sentences | 44631|
 | Belief sentences | 57579 |
-| Sentence both causal and belief | 5431 |
+| Sentences both causal and belief | 5431 |
 
 *The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.<br>
 +Some articles could not be read because of a bug in the processing of holidays.
