@@ -1,6 +1,6 @@
 ## Introduction
 
-A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal assertions and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/72wvlwqye3tm7x2ev15wnwmeb3jh7dul) that can be further analyzed, and this documentation, particularly descriptions of the [columns](#columns), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
+A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal assertions and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/m0fdd5z87cjwzhh2oiolwhj38budknqf) (now with causal assertions, beliefs, locations, and dates) that can be further analyzed, and this documentation, particularly descriptions of the [columns](#columns), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
 
 This dataset has also been the subject of two PowerPoint presentations: [datasetv3.pptx](https://arizona.box.com/s/daj9h0j2c9gtfevq7rx0n47jnpupadjr) and [PWLWP.pptx](https://arizona.box.com/s/wiur7lro85xtzwjzkg6myg9d5h9qx80j).  All of the files are in a single [folder](https://arizona.box.com/s/av633qxtob5cw6ivroki7b0cvf8chrcp), in fact.
 
