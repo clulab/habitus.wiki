@@ -74,7 +74,7 @@ The search matches are distributed across sources like this:
 | GhanaWeb | 3720 |
 | Happy FM | 2845 |
 
-Finally, sentences are from articles spread across time like this:
+Finally, sentences are spread out across article publication date like this:
 
 | Year | Count |
 | --: | --: |
@@ -98,7 +98,7 @@ The dataset contains quite a few columns.  Several are intended to address the T
 
 * **url** - The URL from which the article was downloaded.
 * **terms** - The term (or terms separated by a space) which led to the page.  Articles are deduplicated per source on matching URLs.
-* **date** - The dateline from the article, if available.  No attempt has yet been made to canonicalize dates.  They are taken as is from the articles.
+* **date** - The dateline from the article, if found, verbatim.  A canonicalized version is now available in a later column.
 * **sentenceIndex** - The index of each sentence per article as tokenized by Eidos.
 * **sentence** = The text of the sentence.  Line feeds and tabs have been replaced with spaces to make the tsv file easier to read.
 * **causal** - A Boolean to indicate whether the sentence includes a causal relation.
@@ -116,8 +116,8 @@ The dataset contains quite a few columns.  Several are intended to address the T
 * **effectText** - The text of the effect.
 * **belief** - A Boolean indicating whether the sentence (with possible help from the previous sentence if something like "they" or "this" needs to be resolved) contains a belief.
 * **sent_locs** - The geophysical location mentioned in the sentence, if any.  This location and the next are comma-separated lists of some region and then in parentheses the latitude and longitude associated with the region: for example, Abronye (7.69381, -1.9091), Efuanta (5.28527, -2.00557).
- 
 * **context_locs** - Locations mentioned within the previous or next three sentences around the belief.
+* **canonicalDate** - The article's date from the date column is converted here to one of three formats (so far): YYYY-MM-DDTHH:MM:SS or YYYY-MM-DDTHH:MM if a time was specified at all for the article, or YYYY-MM-DD if not.
 
 Boolean values are written "True" and "False".
 
