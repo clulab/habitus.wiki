@@ -44,12 +44,12 @@ These counts are still being collected and updated, but some are filled in to pr
 | Search matches | 36284 |
 | Articles downloaded* | 34065|
 | Articles processed by Eidos+ | 34057 |
-| Sentences | 649435 |
+| Sentences | 636966 |
 | Causal sentences | 44631|
 | Belief sentences | 57579 |
 | Sentences both causal and belief | 5431 |
 
-*The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.<br>
+*The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.  Some could be downloaded but not scraped because of formatting issues.<br>
 +Some articles could not be read because of a bug in the processing of holidays.
 
 The articles identified, before deduplication, are distributed across search terms as such:
