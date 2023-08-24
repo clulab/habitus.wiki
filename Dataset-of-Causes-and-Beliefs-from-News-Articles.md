@@ -117,7 +117,7 @@ The dataset contains quite a few columns.  Several are intended to address the T
 * **belief** - A Boolean indicating whether the sentence (with possible help from the previous sentence if something like "they" or "this" needs to be resolved) contains a belief.
 * **sent_locs** - The geophysical location mentioned in the sentence, if any.  This location and the next are comma-separated lists of some region and then in parentheses the latitude and longitude associated with the region: for example, Abronye (7.69381, -1.9091), Efuanta (5.28527, -2.00557).
 * **context_locs** - Locations mentioned within the previous or next three sentences around the belief.
-* **canonicalDate** - The article's date from the date column is converted here to one of three formats (so far): YYYY-MM-DDTHH:MM:SS or YYYY-MM-DDTHH:MM if a time was specified at all for the article, or YYYY-MM-DD if not.
+* **canonicalDate** - The article's date from the date column is converted here to one of three formats (so far): YYYY-MM-DDTHH:MM:SS or YYYY-MM-DDTHH:MM if a time was specified at all for the article, or YYYY-MM-DD if there was only a date.
 
 Boolean values are written "True" and "False".
 
