@@ -2,7 +2,7 @@
 
 A corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal assertions and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/72wvlwqye3tm7x2ev15wnwmeb3jh7dul) that can be further analyzed, and this documentation, particularly descriptions of the [columns](#columns), is intended to aid in that endeavor.  The other information should help if the dataset needs to be updated, enhanced, or just recreated.
 
-This dataset has also been the subject of two PowerPoint presentations: [datasetv2.pptx](https://arizona.box.com/s/daj9h0j2c9gtfevq7rx0n47jnpupadjr) and [PWLWP.pptx](https://arizona.box.com/s/wiur7lro85xtzwjzkg6myg9d5h9qx80j).  All of the files are in a single [folder](https://arizona.box.com/s/av633qxtob5cw6ivroki7b0cvf8chrcp), in fact.
+This dataset has also been the subject of two PowerPoint presentations: [datasetv3.pptx](https://arizona.box.com/s/daj9h0j2c9gtfevq7rx0n47jnpupadjr) and [PWLWP.pptx](https://arizona.box.com/s/wiur7lro85xtzwjzkg6myg9d5h9qx80j).  All of the files are in a single [folder](https://arizona.box.com/s/av633qxtob5cw6ivroki7b0cvf8chrcp), in fact.
 
 ## Pipeline
 
@@ -52,7 +52,7 @@ These counts are still being collected and updated, but some are filled in to pr
 *The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.<br>
 +Some articles could not be read because of a bug in the processing of holidays.
 
-The articles identified, before deduplication, were distributed across search terms as such:
+The articles identified, before deduplication, are distributed across search terms as such:
 
 | Search Term | Count |
 | --- | --: |
@@ -61,7 +61,7 @@ The articles identified, before deduplication, were distributed across search te
 | mining | 9566 |
 | price | 10632 |
 
-The search matches were distributed across sources like this:
+The search matches are distributed across sources like this:
 
 | Source | Count |
 | --- | --: |
@@ -73,6 +73,23 @@ The search matches were distributed across sources like this:
 | Ghana News Agency | 6488 |
 | GhanaWeb | 3720 |
 | Happy FM | 2845 |
+
+Finally, sentences are from articles spread across time like this:
+
+| Year | Count |
+| --: | --: |
+| 2012 | 8 |
+| 2013 | 74 |
+| 2014 | 2957 |
+| 2015 | 3794 |
+| 2016 | 6521 |
+| 2017 | 79729 |
+| 2018 | 39293 |
+| 2019 | 34071 |
+| 2020 | 53172 |
+| 2021 | 76139 |
+| 2022 | 172252 |
+| 2023 | 181385 |
 
 
 ## Columns
