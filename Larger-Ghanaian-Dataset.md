@@ -79,11 +79,13 @@ The processed files are distributed across sources like this:
 
 Sentences from the files are classified as to whether they are part of a causal assertion or express a belief.  They break down like this:
 
-| Sentences | 1366007 |
+| Description | Count |
+| --- | --: |
 | Causal sentences | 95740 |
 | Belief sentences | 122618 |
 | Sentences both causal and belief | 11525 |
 | Sentences neither causal nor belief | 1159174 |
+| All sentences | 1366007 |
 
 Finally, sentences are spread out across article publication date like this:
 
