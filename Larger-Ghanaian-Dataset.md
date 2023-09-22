@@ -44,9 +44,9 @@ These counts describe the dataset size in various dimensions:
 | Description | Count |
 | --- | --: |
 | Pages downloaded | 67726 |
-| Files scraped | 67700* |
+| Files scraped* | 67700 |
 | Files processed by Eidos+ | 67682 |
-| Sentences | 636966 |
+| Sentences | 127304 |
 | Causal sentences | 44631|
 | Belief sentences | 57579 |
 | Sentences both causal and belief | 5431 |
@@ -65,6 +65,7 @@ The processed files are distributed across search terms as such:
 | livestock | 1400 |
 | mining | 13252 |
 | price | 14298 |
+| total | 67682 |
 
 The processed files are distributed across sources like this:
 
@@ -77,24 +78,25 @@ The processed files are distributed across sources like this:
 | e.tv ghana | 1725 |
 | GhanaWeb | 38102 |
 | Happy FM | 2150 |
+| total | 67682 |
 
 Finally, sentences are spread out across article publication date like this:
 
 | Year | Count |
 | --: | --: |
-| 2012 | 8 |
-| 2013 | 74 |
-| 2014 | 2957 |
-| 2015 | 3794 |
-| 2016 | 6521 |
-| 2017 | 79729 |
-| 2018 | 39293 |
-| 2019 | 34071 |
-| 2020 | 53172 |
-| 2021 | 76139 |
-| 2022 | 172252 |
-| 2023 | 181385 |
-
+| 2001 | 35 |
+| 2013 | 180 |
+| 2014 | 7867 |
+| 2015 | 8994 |
+| 2016 | 14535 |
+| 2017 | 202174 |
+| 2018 | 148446 |
+| 2019 | 145428 |
+| 2020 | 172264 |
+| 2021 | 171190 |
+| 2022 | 219282 |
+| 2023 | 179909 |
+| total | 1270304 |
 
 ## Columns
 
