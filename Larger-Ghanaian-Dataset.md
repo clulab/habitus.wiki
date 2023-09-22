@@ -107,38 +107,40 @@ Finally, sentences are spread out across article publication date like this:
 
 ## Columns
 
-The dataset contains quite a few columns.  Several are intended to address the TPI use case in which causes and effects can be increasing or decreasing.
+The dataset contains quite a few columns.  Except for the last several, all are the same as the columns of the large dataset.
 
-* **url** - The URL from which the article was downloaded.
-* **terms** - The term (or terms separated by a space) which led to the page.  Articles are deduplicated per source on matching URLs.
-* **date** - The dateline from the article, if found, verbatim.  A canonicalized version is now available in a later column.
-* **sentenceIndex** - The index of each sentence per article as tokenized by Eidos.
-* **sentence** = The text of the sentence.  Line feeds and tabs have been replaced with spaces to make the tsv file easier to read.
-* **causal** - A Boolean to indicate whether the sentence includes a causal relation.
-* **causalIndex** - A sentence can contain multiple causal relations, so each is numbered and listed separately, with each of the preceding columns duplicated.
-* **negationCount** - A Boolean to indicate whether the relation is negated.  That would mean, for example, that it didn't apply or happen.
-* **causeIncCount** - The number of phrases indicating that the cause increased or that there is more of it.  They include words such as accelerate, boost, promote, and strengthen.  They are called [increase_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L1).
-* **causeDecCount** - The number of phrases indicating that the cause decreased or that there is less of it.  They include words such as abate, curtail, decrease, and prohibit.  They are called [decrease_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L68).
-* **causePosCount** - The number of phrases indicating that the cause is positive [positive_affect_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L177).  Words to that end include aide, ease, relieve, better, and good.
-* **causeNegCount** - The number of phrases indicating that the cause is negative [negative_affect_triggers](https://github.com/clulab/eidos/blob/128b3a6e4f7dee44b4195c59231052b1ddb863bf/src/main/resources/org/clulab/wm/eidos/english/grammars/triggers.yml#L191).  Words to that end include challenge, threaten, and worse.
-* **effectIncCount** - As causeIncCount, but for the effect. 
-* **effectDecCount** - As causeDecCount, but for the effect.
-* **effectPosCount** - As causePosCount, but for the effect.
-* **effectNegCount** - As causeNegCount, but for the effect.
-* **causeText** - The text of the cause.
-* **effectText** - The text of the effect.
-* **belief** - A Boolean indicating whether the sentence (with possible help from the previous sentence if something like "they" or "this" needs to be resolved) contains a belief.
-* **sent_locs** - The geophysical location mentioned in the sentence, if any.  This location and the next are comma-separated lists of some region and then in parentheses the latitude and longitude associated with the region: for example, Abronye (7.69381, -1.9091), Efuanta (5.28527, -2.00557).
-* **context_locs** - Locations mentioned within the previous or next three sentences around the belief.
-* **canonicalDate** - The article's date from the date column is converted here to one of three formats (so far): YYYY-MM-DDTHH:MM:SS or YYYY-MM-DDTHH:MM if a time was specified at all for the article, or YYYY-MM-DD if there was only a date.
+* **url** - Same
+* **terms** - Same
+* **date** - Same
+* **sentenceIndex** - Same
+* **sentence** = Same
+* **causal** - Same
+* **causalIndex** - Same
+* **negationCount** - Same
+* **causeIncCount** - Same
+* **causeDecCount** - Same
+* **causePosCount** - Same
+* **causeNegCount** - Same
+* **effectIncCount** - Same 
+* **effectDecCount** - Same
+* **effectPosCount** - Same
+* **effectNegCount** - Same
+* **causeText** - Same
+* **effectText** - Same
+* **belief** - Same
+* **sent_locs** - Same
+* **context_locs** - Same
+* **canonicalDate** - Same
+* **prevLocation** -
+* **prevDistance** -
+* **nextLocation** -
+* **nextDistance** -
 
 Boolean values are written "True" and "False".
 
-If causal is false, then columns for causalIndex, negationCount, causeIncCount, causeDecCount, causePosCount, causeNegCount, effectIncCount, effectDecCount, effectPosCount, and effectNegCount are empty.  If there are no locations for sent_locs or context_locs, those columns are also empty.
-
 ## Materials
 
-Some files are borrowed from other projects:
+No additional files were borrowed for this project.  The list is the same as for the large dataset:
 
-* [belief model](https://huggingface.co/maxaalexeeva/belief-classifier_mturk_unmarked-trigger_bert-base-cased_2023-4-26-0-34) - The model should be downloaded automatically when needed, but it can also be done in advance.
-* [locations file](https://github.com/clulab/habitus/blob/main/belief_pipeline/GH.tsv) - This is small enough to include with the source code.
+* [belief model](https://huggingface.co/maxaalexeeva/belief-classifier_mturk_unmarked-trigger_bert-base-cased_2023-4-26-0-34) - Same
+* [locations file](https://github.com/clulab/habitus/blob/main/belief_pipeline/GH.tsv) - Same
