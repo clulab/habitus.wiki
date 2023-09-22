@@ -131,12 +131,12 @@ The dataset contains quite a few columns.  Except for the last several, all are 
 * **sent_locs** - Same
 * **context_locs** - Same
 * **canonicalDate** - Same
-* **prevLocation** -
-* **prevDistance** -
-* **nextLocation** -
-* **nextDistance** -
+* **prevLocation** - The closest location found starting with the sentence in question and searching towards the start of the article, if any.
+* **prevDistance** - The distance in sentences between the current sentence and the sentence with the prevLocation.  This will be an integer 0 or greater or blank if there is no prevLocation.
+* **nextLocation** - The closest location found starting with the sentence in question and searching towards the end of the article, if any.
+* **nextDistance** - The distance in sentences between the current sentence and the sentence with the nextLocation.  This will be an integer 0 or greater or blank if there is no nextLocation.
 
-Boolean values are written "True" and "False".
+When dealing with previous and next locations, you might decide a maximum acceptable distance in either direction and keep only values that are within that distance. 
 
 ## Materials
 
