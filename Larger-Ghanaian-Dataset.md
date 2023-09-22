@@ -1,6 +1,6 @@
 ## Introduction
 
-An even larger corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal assertions and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/m0fdd5z87cjwzhh2oiolwhj38budknqf) that can be further analyzed, and this documentation, particularly descriptions of the [columns](#columns), is intended to aid in that endeavor.  The process and approximately half the files are borrowed from the [large dataset](https://github.com/clulab/habitus/wiki/Large-Ghanaian-Dataset), so this documentation will only highlight the differences between the two.
+An even larger corpus of news articles has been collected and processed in a way that may be useful for TPI or PWLWP tasks in that both causal assertions and beliefs have been extracted.  The result is a [dataset](https://arizona.box.com/s/cw9p8nw2sezzs2xw0f312nhatsaz9ovc) in a [folder](https://arizona.box.com/s/x5ywaplastifg1xl4bucdwlxq02ix0mu) at Box.com that can be further analyzed, and this documentation, particularly descriptions of the [columns](#columns), is intended to aid in that endeavor.  The process and approximately half the files are borrowed from the [large dataset](https://github.com/clulab/habitus/wiki/Large-Ghanaian-Dataset), so this documentation will only highlight the differences between the two.
 
 ## Pipeline
 
