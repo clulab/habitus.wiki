@@ -17,7 +17,7 @@ Several pieces of software need to work together to get articles from their sour
 
 News articles were collected from seven sources, which is one less than before.  One was removed due to terms of service requirements.  Another, 3News, has added a CAPTCHA mechanism since the last dataset was put together, so there are no new articles from there.  Here are the sources:
 
-* [3News](https://3news.com/) - only article from the large dataset
+* [3News](https://3news.com/) - only articles from the large dataset
 * [Adom Online](https://www.adomonline.com/)
 * [The Chronicle](https://thechronicle.com.gh/)
 * [CITI FM](https://citifmonline.com/)
@@ -39,42 +39,44 @@ Only very simple search terms were used.  It is not known to what extent any kin
 
 ## Counts
 
-These counts are still being collected and updated, but some are filled in to provide at least an order of magnitude.
+These counts describe the dataset size in various dimensions:
 
 | Description | Count |
 | --- | --: |
-| Search matches | 36284 |
-| Articles downloaded* | 34065|
-| Articles processed by Eidos+ | 34057 |
+| Pages downloaded | 67726 |
+| Files scraped | 67700* |
+| Files processed by Eidos+ | 67682 |
 | Sentences | 636966 |
 | Causal sentences | 44631|
 | Belief sentences | 57579 |
 | Sentences both causal and belief | 5431 |
 
-*The number of articles downloaded is smaller mainly because of deduplication, but also because some articles with special characters in their titles could not be retrieved.  Some could be downloaded but not scraped because of formatting issues.<br>
-+Some articles could not be read because of a bug in the processing of holidays.
+*Some pages were not articles, but error pages stating that the article couldn't be found.  Some pages matched multiple search terms.  The count here and on the next line include the duplicate pages.  They are first accounted for at the sentence level.
++Some files could not be read because of a bug in the processing of holidays.
 
-The articles identified, before deduplication, are distributed across search terms as such:
+The processed files are distributed across search terms as such:
 
 | Search Term | Count |
 | --- | --: |
-| galamsey | 5233 |
-| gold | 10853 |
-| mining | 9566 |
-| price | 10632 |
+| crop | 9495 |
+| galamsey | 9256 |
+| gold | 14492 |
+| harvest | 5489 |
+| livestock | 1400 |
+| mining | 13252 |
+| price | 14298 |
 
-The search matches are distributed across sources like this:
+The processed files are distributed across sources like this:
 
 | Source | Count |
 | --- | --: |
-| 3News | 3907 |
-| Adom Online | 12473 |
-| The Chronicle | 1778 |
-| CITI FM | 3606 |
-| e.tv ghana | 1467 |
-| Ghana News Agency | 6488 |
-| GhanaWeb | 3720 |
-| Happy FM | 2845 |
+| 3News | 3891|
+| Adom Online | 14757 |
+| The Chronicle | 2119 |
+| CITI FM | 4938 |
+| e.tv ghana | 1725 |
+| GhanaWeb | 38102 |
+| Happy FM | 2150 |
 
 Finally, sentences are spread out across article publication date like this:
 
