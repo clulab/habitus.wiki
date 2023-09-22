@@ -39,7 +39,7 @@ Only very simple search terms were used.  It is not known to what extent any kin
 
 ## Counts
 
-These counts describe the dataset size in various dimensions:
+The counts below describe the dataset size in various dimensions.  The first few tables focus on files, which correspond to articles (modulo duplication).  The later tables are based on sentences.
 
 | Description | Count |
 | --- | --: |
@@ -47,7 +47,7 @@ These counts describe the dataset size in various dimensions:
 | Files scraped* | 67700 |
 | Files processed by Eidos+ | 67682 |
 
-*Some pages were not articles, but error pages stating that the article couldn't be found.  Some pages matched multiple search terms.  The count here and on the next line include the duplicate pages.  They are first accounted for at the sentence level.
+*Some pages were not articles, but error pages stating that the article couldn't be found.  Some pages matched multiple search terms.  The count here and on the next line include the duplicate pages.  Duplicates are first accounted for at the sentence level.
 +Some files could not be read because of a bug in the processing of holidays.
 
 The processed files are distributed across search terms as such:
@@ -77,7 +77,7 @@ The processed files are distributed across sources like this:
 | total | 67682 |
 
 
-Sentences from the files are classified as to whether they are part of a causal assertion and whether or not they express a belief.  They break down like this:
+Sentences from the files are classified as to whether they are part of a causal assertion or express a belief.  They break down like this:
 
 | Sentences | 1366007 |
 | Causal sentences | 95740 |
