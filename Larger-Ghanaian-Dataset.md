@@ -4,33 +4,36 @@ An even larger corpus of news articles has been collected and processed in a way
 
 ## Pipeline
 
-Several pieces of software need to work together to get articles from their source, through various analyses, and to the resulting dataset.  Here is a brief roadmap of what happens to get that done.
+Several pieces of software need to work together to get articles from their source, through various analyses, and to the resulting dataset.  Almost all are the same as the large dataset.
 
-* [Scrape articles](https://github.com/clulab/habitus/tree/main/scraper) - This habitus subproject is used to download news articles.  There are six stages involving the downloading and then scraping of html files for an initial search, the returned index of articles, and then the articles themselves.  The result of this stage is a collection of JSON files in which the URL, title, dateline, byline, and text of articles has been captured.
-* [Write causes](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step1OutputEidos.scala) - Causal relations are identified by [Eidos](https://github.com/clulab/eidos), which is run on all of the scraped JSON files.  The process is fairly lengthy, so descriptions of the relations are written out to JSONLD files for use in the next stage, which is fairly flexible and can present the results in many ways when re-run.
-* [Read causes](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step2InputEidos.scala) - The causes recorded in all the JSONLD files are read back in and reorganized into table form with the hierarchy of documents, sentences, and causal events flattened so that the texts and other properties of causes and effects can be enumerated.
-* [Add beliefs and locations](https://github.com/clulab/habitus/blob/main/belief_pipeline/tpi_main.py) - Each sentence in the table is then run through belief and location stages which classify sentences as expressing a belief or not and identify any locations involved.  The results are added to the final version of the dataset.
-* [Interpret dates](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step3InterpretDates.scala) - Some dates are extracted from articles in their written out form (e.g., January 14, 2021).  In this stage, which was added after the others, dates are converted to numbers (e.g., 2021-01-14).  See below for formatting details.
+* [Scrape articles](https://github.com/clulab/habitus/tree/main/scraper) - Same
+* [Write causes](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step1OutputEidos.scala) - Same
+* [Read causes](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step2InputEidos.scala) - Same
+* [Add beliefs and locations](https://github.com/clulab/habitus/blob/main/belief_pipeline/tpi_main.py) - Same
+* [Interpret dates](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step3InterpretDates.scala) - Same
+* [Find nearest locations](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step5FindNearestLocation.scala) - Although there are still locations included for each sentence and each context window around a sentence, there's was not previously a direct indication of where in the window the locations are found, and the context may not be appropriately sized anyway, so now the nearest location is identified for each sentence.  In this way nearly every sentence is associated with a location.  Whether it is one suitable to use is left to the consumer of the data.  There are four extra columns involved, so check below for details.
 
 ## Sources
 
-News articles were collected from eight sources.  Each source first presents an index of search results with some number of articles listed on each index page.  The number of articles per index page differs between sources as does the maximum number of index pages that will be shown.  That may be limited by the number of articles, the quality of the matches, or just some maximum.  Up to 100 pages of index results were collected from each source for this dataset.  It is not clear how the articles are sorted.  It can't be ruled out that date has an effect so that having more recent articles does not necessarily mean recent interest in a topic.  Here are the sources:
+News articles were collected from seven sources, which is one less than before.  One was removed due to terms of service requirements.  Another, 3News, has added a CAPTCHA mechanism since the last dataset was put together, so there are no new articles from there.  Here are the sources:
 
-* [3News](https://3news.com/)
+* [3News](https://3news.com/) - only article from the large dataset
 * [Adom Online](https://www.adomonline.com/)
 * [The Chronicle](https://thechronicle.com.gh/)
 * [CITI FM](https://citifmonline.com/)
 * [e.tv ghana](https://www.etvghana.com/)
-* [Ghana News Agency](https://gna.org.gh/)
-* [GhanaWeb](https://www.ghanaweb.com/)
+* [GhanaWeb](https://www.ghanaweb.com/) - now with articles back to 2017
 * [Happy FM](https://www.happyghana.com/)
 
 ## Search Terms
 
-Only very simple search terms were used.  It is not known to what extent any kind of operators are supported or even what happens if spaces are used in the search.  GhanaWeb does offer some settings, but they didn't seem to work at the time.  Gold often matched in the context of sporting events, but there wasn't an obvious way to prevent that.  These search terms were used:
+Only very simple search terms were used.  It is not known to what extent any kind of operators are supported or even what happens if spaces are used in the search.  It seems clear from the results that more recent article are favored.  GhanaWeb does offer some settings related to date of publication and they were used to specify years from 2017 through 2023.  The previous dataset included only 2023 for the older search terms, but the other years have now been backfilled.  Again, gold often matched in the context of sporting events, but there wasn't an obvious way to prevent that.  These search terms were used with the new ones in bold:
 
+* **crop**
 * galamsey
 * gold
+* **harvest**
+* **livestock**
 * mining
 * price
 
