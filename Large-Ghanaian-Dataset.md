@@ -38,7 +38,7 @@ Only very simple search terms were used.  It is not known to what extent any kin
 
 ## Counts
 
-These counts are still being collected and updated, but some are filled in to provide at least an order of magnitude.
+These counts describe the dataset size in various dimensions:
 
 | Description | Count |
 | --- | --: |
