@@ -42,7 +42,5 @@ No change
 
 ## Materials
 
-No additional files were borrowed for this project.  The list is the same as for the large dataset:
-
 * [belief model](https://huggingface.co/maxaalexeeva/belief-classifier_mturk_unmarked-trigger_bert-base-cased_2023-4-26-0-34) - Same
 * [locations file](https://github.com/clulab/habitus/blob/kwalcock/uganda/belief_pipeline/UG.tsv)
