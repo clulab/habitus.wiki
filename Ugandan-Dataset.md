@@ -23,6 +23,19 @@ No change
 | Files scraped | 1845 |
 | Files processed by Eidos | 1844 |
 
+The processed files are distributed across search terms as such:
+
+| Search Term | Count |
+| --- | --: |
+| karamoja | 1844 |
+
+The processed files are distributed across sources like this:
+
+| Source | Count |
+| --- | --: |
+| The Independent | 1320 |
+| The Observer | 524 |
+
 ## Columns
 
 No change
