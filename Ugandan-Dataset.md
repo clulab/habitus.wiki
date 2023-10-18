@@ -1,6 +1,6 @@
 ## Introduction
 
-A Ugandan dataset is in the initial stages of production and this page is in a similar state of preparation.  A bare minimum of details is recorded here so they can be used later for a more complete page.
+A [Ugandan dataset](https://arizona.box.com/s/0cebpgo4y2zs8xmi7kz2nargcoodqr68) is in the initial stages of production and this page is in a similar state of preparation.  A bare minimum of details is recorded here so they can be used later for a more complete page.  The dataset and eventually other files are stored in a [folder](https://arizona.box.com/s/wmc8pd0p1811zy7vd1vxmoiljj2rqmay) at Box.com.
 
 ## Pipeline
 
@@ -45,4 +45,4 @@ No change
 No additional files were borrowed for this project.  The list is the same as for the large dataset:
 
 * [belief model](https://huggingface.co/maxaalexeeva/belief-classifier_mturk_unmarked-trigger_bert-base-cased_2023-4-26-0-34) - Same
-* [locations file](https://github.com/clulab/habitus/blob/main/belief_pipeline/UG.tsv)
+* [locations file](https://github.com/clulab/habitus/blob/kwalcock/uganda/belief_pipeline/UG.tsv)
