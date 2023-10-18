@@ -20,7 +20,7 @@ No change
 | Description | Count |
 | --- | --: |
 | Pages downloaded | 1845 |
-| Files scraped* | 1845 |
+| Files scraped | 1845 |
 | Files processed by Eidos | 1844 |
 
 ## Columns
