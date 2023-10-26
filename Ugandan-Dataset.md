@@ -10,6 +10,13 @@ No change
 
 * [The Independent](https://www.independent.co.ug/)   
 * [The Observer](http://www.observer.ug/)
+* The ones below have not yet been counted.
+* [The Ankole Times](https://ankoletimes.co.ug/)
+* [Capital Radio](https://capitalradio.co.ug/)
+* [Delta Radio](https://delta.ssoccom.ug/)
+* [KFM](http://www.kfm.co.ug/)
+* [NBS Television](http://nbs.ug/)
+* [UG Standard](https://www.ugstandard.com/)
 
 ## Search Terms
 
