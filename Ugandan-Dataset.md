@@ -4,7 +4,7 @@ A [Ugandan dataset](https://arizona.box.com/s/0cebpgo4y2zs8xmi7kz2nargcoodqr68) 
 
 ## Pipeline
 
-One extra stage was added to be pipeline of the larger Ghanaian dataset.  Documents from NBS Television included 10 in Lugandan regarding Karamoja and 15 matching the "uganda china" search terms.  They were converted to English with Google Translate before NLP (natural language processing) stages of the pipeline.  A search for PDF documents from the wider internet has been implemented and executed, but the PDF documents are not yet included in the dataset.
+One extra stage was added to be pipeline of the larger Ghanaian dataset.  Documents from NBS Television included 10 in Lugandan regarding Karamoja and 15 matching the "uganda china" search terms.  They were converted to English with [Google Translate](https://translate.google.com/) before NLP (natural language processing) stages of the pipeline.  A search for PDF documents from the wider internet has been implemented and executed, but the PDF documents are not yet included in the dataset.
 
 ## Sources
 
