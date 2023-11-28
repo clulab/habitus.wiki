@@ -80,7 +80,7 @@ Finally, the processed sentences are distributed across search terms as below.  
 
 ## Columns
 
-No change from the larger Ghanaian dataset.
+There was no change from the larger Ghanaian dataset.
 
 ## Materials
 
