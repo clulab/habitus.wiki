@@ -1,10 +1,10 @@
 ## Introduction
 
-A [Ugandan dataset](https://arizona.box.com/s/0cebpgo4y2zs8xmi7kz2nargcoodqr68) has been prepared.  It is comparable to the [larger Ghanaian dataset](https://github.com/clulab/habitus/wiki/Larger-Ghanaian-Dataset) which was itself based on the [large Ghanaian dataset](https://github.com/clulab/habitus/wiki/Large-Ghanaian-Dataset).  Reference will be made to documentation for those datasets to avoid repetition.  The Ugandan version has the four extra columns from the larger dataset that describe lexically nearest locations.  The dataset and eventually other files are stored in a [folder](https://arizona.box.com/s/wmc8pd0p1811zy7vd1vxmoiljj2rqmay) at Box.com.
+A [Ugandan dataset](https://arizona.box.com/s/hwcr0y5j9aagn6rk766up2ckeb9dweda) has been prepared which builds upon the [sneak peek](https://arizona.box.com/s/0cebpgo4y2zs8xmi7kz2nargcoodqr68) version previously distributed.  It is comparable to the [larger Ghanaian dataset](https://github.com/clulab/habitus/wiki/Larger-Ghanaian-Dataset) which was itself based on the [large Ghanaian dataset](https://github.com/clulab/habitus/wiki/Large-Ghanaian-Dataset).  Reference will be made to documentation for those other datasets to avoid repetition.  The Ugandan version has the four extra columns from the larger dataset that describe lexically nearest locations.  The dataset and eventually other files are stored in a [folder](https://arizona.box.com/s/wmc8pd0p1811zy7vd1vxmoiljj2rqmay) at Box.com.
 
 ## Pipeline
 
-One extra stage was added to be pipeline of the larger Ghanaian dataset.  Documents from NBS Television included 10 in Lugandan regarding Karamoja and 15 matching the "uganda china" search terms.  They were converted to English with [Google Translate](https://translate.google.com/) before NLP (natural language processing) stages of the pipeline.  A search for PDF documents from the wider internet has been implemented and executed, but the PDF documents are not yet included in the dataset.
+One extra stage was added to be pipeline of the larger Ghanaian dataset.  Documents from NBS Television included 10 in Lugandan regarding Karamoja and 15 matching the "uganda china" search terms.  They were converted to English with [Google Translate](https://translate.google.com/) before NLP (natural language processing) stages of the pipeline.  A scraper for PDF documents from the wider internet has been implemented and executed, but the PDF documents are not yet included in the dataset.
 
 ## Sources
 
@@ -80,9 +80,9 @@ Finally, the processed sentences are distributed across search terms as below.  
 
 ## Columns
 
-No change from the larger dataset.
+No change from the larger Ghanaian dataset.
 
 ## Materials
 
 * [belief model](https://huggingface.co/maxaalexeeva/belief-classifier_mturk_unmarked-trigger_bert-base-cased_2023-4-26-0-34) - Same as other datasets
-* [locations file](https://github.com/clulab/habitus/blob/kwalcock/uganda/belief_pipeline/UG.tsv)
+* [locations file](https://github.com/clulab/habitus/blob/kwalcock/uganda/belief_pipeline/UG.tsv) - Specifically for Uganda
