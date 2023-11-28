@@ -16,8 +16,10 @@ No change from the larger dataset.
 | Radio | [Capital Radio](https://capitalradio.co.ug/) |
 | Radio | [Delta Radio](https://delta.ssoccom.ug/) |
 | Radio | [KFM](http://www.kfm.co.ug/) |
-| Television | [NBS Television](http://nbs.ug/) |
+| Television | [NBS Television](http://nbs.ug/)* |
 | Website | [The Ankole Times](https://ankoletimes.co.ug/) |
+
+*Documents from NBS Television included 10 in Lugandan regarding Karamoja and 15 matching the "uganda china" search terms.  They were converted to English with Google Translate before NLP (natural language processing) stages of the pipeline.
 
 ## Search Terms
 
@@ -31,10 +33,9 @@ No change from the larger dataset.
 
 Documents were downloaded, scraped, and then read for causal and belief sentences.  9563 documents made it through the entire pipeline.  They vary widely in length, so the counts below are all for sentences rather than documents.
 
+The processed sentences are distributed across search terms as such:
 
-The processed files are distributed across search terms as such:
-
-| Search Term | Count |
+| Search Term | Sentence Count |
 | --- | --: |
 | karamoja | 1844 |
 
