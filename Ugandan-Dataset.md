@@ -2,6 +2,13 @@
 
 A [Ugandan dataset](https://arizona.box.com/s/hwcr0y5j9aagn6rk766up2ckeb9dweda) (uganda.tsv) has been prepared which builds upon the [sneak peek](https://arizona.box.com/s/0cebpgo4y2zs8xmi7kz2nargcoodqr68) (uganda-sneakpeek.tsv) version previously distributed.  It is comparable to the [larger Ghanaian dataset](https://github.com/clulab/habitus/wiki/Larger-Ghanaian-Dataset) which was itself based on the [large Ghanaian dataset](https://github.com/clulab/habitus/wiki/Large-Ghanaian-Dataset).  Reference will be made to documentation for those other datasets to avoid repetition.  The Ugandan version has the four extra columns from the larger dataset that describe lexically nearest locations.  The dataset and eventually other files are stored in a [folder](https://arizona.box.com/s/wmc8pd0p1811zy7vd1vxmoiljj2rqmay) at Box.com.
 
+Recently, several more datasets have been produced which do not yet have their own documentation pages.  Here is the briefest of summaries of their contents:
+
+* [uganda-mining.tsv](https://arizona.box.com/s/0f353l7wyi9bv265ud3vf3utwmsk15ji) - Articles in this dataset come from the sites [mining.com](https://www.mining.com/) and [miningreview.com](https://www.miningreview.com/).
+* [uganda-pdfs.tsv](https://arizona.box.com/s/7739gi2briug5fawqjhmornnlrtomu0j) - This dataset was extracted from PDFs found via the [Google custom search API](https://developers.google.com/custom-search/).  Around 500 documents are included, but some don't have anything to do with Uganda.
+* [uganda-pdfs-karamoja.tsv](https://arizona.box.com/s/l56jz1u38yuepptcxwf0vdddtwd2dgdt) - A curated collection of seven PDF documents related to Karamoja went into this dataset.
+
+
 ## Pipeline
 
 One extra stage was added to be pipeline of the larger Ghanaian dataset.  Documents from NBS Television included 10 in Lugandan regarding Karamoja and 15 matching the "uganda china" search terms.  They were converted to English with [Google Translate](https://translate.google.com/) before NLP (natural language processing) stages of the pipeline.  A scraper for PDF documents from the wider internet has been implemented and executed, but the PDF documents are not yet included in the dataset.
