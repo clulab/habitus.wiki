@@ -1,0 +1,1 @@
+Datasets are slowly being made available via an [Elasticsearch](https://elasticsearch.habitus.clulab.org) instance.  People needing access can be provided with credentials and API tokens.
