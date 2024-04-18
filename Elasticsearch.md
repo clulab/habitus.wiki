@@ -1,11 +1,11 @@
-Datasets are slowly being made available via an [Elasticsearch](https://elasticsearch.habitus.clulab.org) instance.  People needing access can be provided with credentials and API tokens.  The name of the main index has been updated from habitus to habitus5 as datasets have been added, in case people need to have repeatable results.  An alias, heuristics, has recently been added to point to the most recent and/or correct version of the data.
+Datasets are slowly being made available via an [Elasticsearch](https://elasticsearch.habitus.clulab.org) instance.  People needing access can be provided with credentials and API tokens.  The name of the main index has been incremented from habitus to habitus5 as datasets have been added, in case people need to have repeatable results.  The alias, habitus, has recently been added to point to the most recent and/or correct version of the data.
 
-* habitus = an initial version containing only uganda-mining.tsv
-* ~habitus2 = a copy of habitus~
+* ~habitus = an initial version containing only uganda-mining.tsv~
+* habitus2 = uganda-mining.tsv only
 * habitus3 = habitus2 + uganda-pdfs-karamoja.tsv + uganda-pdfs.tsv + uganda.tsv
 * ~habitus4 = habitus3 + dataset44k.tsv, which was found to have errors~
 * habitus5 = habitus3 + dataset44k.tsv, corrected
-* heuristics = an alias for habitus5
+* habitus = now an alias for habitus5
 
 So far the schema/mapping has not changed, so each index is defined like this:
 
