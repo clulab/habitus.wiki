@@ -34,7 +34,7 @@ Several variations of the above procedure have been concocted to handle other sc
 * Local files -
 * Sitemaps -
 
-### Processing
+### Process
 
 After a corpus of articles has been collected, quite a bit of processing is still required to perform causal analysis, check for beliefs and sentiment, and identify locations.  Multiple programs handle these tasks, in part because they are written in different languages and because runtimes are long and system requirements fairly high.  These programs usually run on a server rather than a laptop
 
@@ -50,3 +50,9 @@ After a corpus of articles has been collected, quite a bit of processing is stil
 
 ### Upload
 
+For various and sundry reasons, including the intended deprecation of the `.tsv` datasets, an alternative processing path exists which combines the above processing stages into as few steps as possible and adds an upload to Elasticsearch.
+
+1. [Step1OutputEidos](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/tpi/Step1OutputEidos.scala) - same as above
+2. [Step2InputEidos1App](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/elasticsearch/Step2InputEidos1App.scala) - This is similar to the other Step2 processing stage above, but it outputs a minimum number of columns and does not include any that the Python stage ignores anyway.
+3. [tpi_main.py](https://github.com/clulab/habitus/blob/main/belief_pipeline/tpi_main.py) - same as above
+4. [Step2InputEidos2App](https://github.com/clulab/habitus/blob/main/src/main/scala/org/clulab/habitus/apps/elasticsearch/Step2InputEidos2App.scala) - This combines the Step3InterpretDates and Step4FindNearestLocation stages from above into a single stage.  In addition, it retrieves any columns not yet handled by the abbreviated Step2InputEidos1App and it writes everything it has collected or calculated not to a `.tsv` file but to the Elasticsearch database.
