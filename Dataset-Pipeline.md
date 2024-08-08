@@ -26,10 +26,7 @@ More concretely, these are the programs that are called for this variation of th
     2. [IndexScraperApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/IndexScraperApp.scala) - Web pages in `indexes` need to be processed in order to find links to the individual articles.  The program takes information from file `indexcorpus.txt` and directory `indexes` and produces `articlecorpus.txt` with links to articles.  There are typically 10 to 20 articles listed in each index.
 3. Article
     1. [ArticleDownloaderApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/ArticleDownloaderApp.scala) - For the last download, the program gets the list of articles from `articlecorpus.txt` and writes downloaded articles to an `articles` directory, usually a sibling of the other two download directories.  Lines in the corpus file are usually very similar to what someone would type into the address bar of a browser, like `https://www.adomonline.com/galamsey-cocobod-loses-¢4-8-billion-in-western-region/`.
-    2. [ArticleScraperApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/ArticleScraperApp.scala) -
-
-
-
+    2. [ArticleScraperApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/ArticleScraperApp.scala) - The final scraper is the most complex and is responsible for extracting text as well as metadata from article pages.  It can usually only be programmed after observing around 10 articles and figuring out how an article's text is recorded.  Afterwards, the processing of around 100 articles is usually observed carefully for signs of deviation from the expected format.  The article scrapers also extract metadata like the title, byline, and dateline of the article.  Text is almost always embedded in the HTML and not necessarily easy to distinguish from advertisements, links and summaries of related articles, boilerplate page elements, etc.  Metadata is often contained in scripts of type `application/ld+json` which necessitates an additional `json` parser.  The primary output of this stage is a `.json` file for each article describing the text and metadata.  It is often written right beside the HTML file for the article.
 
 ### Processing
 
