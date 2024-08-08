@@ -30,9 +30,9 @@ More concretely, these are the programs that are called for this variation of th
 
 Several variations of the above procedure have been concocted to handle other scenarios:
 
-* Google searches -
-* Local files -
-* Sitemaps -
+* Google searches - The specifications in `searchcorpus.txt` aren't limited to links to news sites.  They can instead make use of [Google's custom search API](https://developers.google.com/custom-search/v1/overview).  Users need to supply their own API key, and use may incur charges. Since generic search results might identify documents from any site and then require custom scrapers for each of the sites, it works best to specify a specific, standardized file type, like PDF.  If PDFs can be downloaded, then the custom HTML scrapers are not necessary and an extractor from [pdf2txt](https://github.com/clulab/pdf2txt) is used instead.  The specification in `searchcorpus.txt` might be `https://customsearch.googleapis.com/customsearch/v1?cx=${SEARCH_ENGINE_ID}&fileType=pdf&hq=farming&q=uganda&key=${API_KEY}`.  This variation also includes the scraper to convert index pages of partial results into `articlecorpus.txt` as well.
+* Local files - If you bring your own documents (BYOD), skip the search and index stages and for the article stage use `file:/<filename>` in `articlecorpus.txt`.  If ArticleScraperApp is configured with the correct information (directory names, search term, etc.), then articles will be taken from local storage.  These are generally expected to be PDFs.
+* Sitemaps - 
 
 ### Process
 
