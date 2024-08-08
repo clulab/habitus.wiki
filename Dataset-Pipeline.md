@@ -10,7 +10,21 @@ One way organize the pipeline is to divide it into three parts.  It begins with 
 
 ### Download
 
+The download process has several variations and the most complicated, one based on site-specific searches, is described first, because the others are based on it.  There are three stages and each stage has both a download part and a scrape part.  The stages are
+
+1. submitting the initial search query and downloading and scraping the preliminary result
+2. generating queries to provoke return of multiple pages of search results and collecting article links
+3. downloading the articles from their links and extracting text along with metadata
+
+
+
+
 ### Processing
+
+* one
+* two
+* three
+* four
 
 ### Upload
 
