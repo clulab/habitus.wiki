@@ -6,7 +6,7 @@ Disclaimer: there are plenty of other programs that can be used to download and/
 
 ## Pipeline
 
-One way organize the pipeline is to divide it into three parts.  It begins with tracking down texts, usually on the internet, downloading them, and extricating them from other information that accompanies them (e.g., HTML tags, advertising, PDF formatting), which will be called scraping.  After that, there is processing, particularly natural language processing (NLP).  The resulting "datasets" in the form of TSV (tab-separated values) files were at one time the final format, but recently we have been adding (uploading) them to an [Elasticsearch](https://www.elastic.co/elasticsearch) database running on a server so that then can be combined and queried from afar.
+One way organize the pipeline is to divide it into three parts.  It begins with tracking down texts, usually on the internet, downloading them, and extricating them from other information that accompanies them (e.g., HTML tags, advertising, PDF formatting), which will be called scraping.  After that, there is processing, particularly natural language processing (NLP).  The resulting "datasets" in the form of TSV (tab-separated values) files were at one time the final format, but recently we have been adding (uploading) them to an [Elasticsearch](https://www.elastic.co/elasticsearch) database running on a server so that they can be combined and queried from afar.
 
 ### Download
 
@@ -15,6 +15,18 @@ The download process has several variations and the most complicated, one based 
 1. submitting the initial search query and downloading and scraping the preliminary result
 2. generating queries to provoke return of multiple pages of search results and collecting article links
 3. downloading the articles from their links and extracting text along with metadata
+
+More concretely, these are the programs that are called for this variation of this portion of the pipeline.
+
+1. Search
+    1. [SearchDownloaderApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/SearchDownloaderApp.scala) - This program processes the file `searchcorpus.txt` (or equivalent) and downloads the searches specified there to a `searches` directory which is usually located strategically so that the region and search term are encoded in the path.  From the URLs in `searchcorpus.txt` (and similarly for `indexcorpus.txt` and `articlecorpus.txt`) and definitions of [domains](https://github.com/clulab/habitus/tree/main/scraper/src/main/scala/org/clulab/habitus/scraper/domains) in the code, [downloaders](https://github.com/clulab/habitus/tree/main/scraper/src/main/scala/org/clulab/habitus/scraper/downloaders) can be created.  They are responsible for the specifics of downloading from their sites.  The specification of the search in `searchcorpus.txt` can be as simple as `https://www.adomonline.com/?s=galamsey` with a hint of `galamsey`, but there is leeway for more complicated scenarios.
+    2. [SearchScraperApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/SearchScraperApp.scala) -
+2. Index
+    1. [IndexDownloaderApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/IndexDownloaderApp.scala) -
+    2. [IndexScraperApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/IndexScraperApp.scala) -
+3. Article
+    1. [ArticleDownloaderApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/ArticleDownloaderApp.scala) -
+    2. [ArticleScraperApp](https://github.com/clulab/habitus/blob/main/scraper/src/main/scala/org/clulab/habitus/scraper/apps/ArticleScraperApp.scala) -
 
 
 
