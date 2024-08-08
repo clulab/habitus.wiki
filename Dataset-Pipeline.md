@@ -1,0 +1,2 @@
+On the wiki pages documenting datasets ([Large Ghanaian Dataset](./Large-Ghanaian-Dataset#pipeline), [Larger Ghanaian Dataset](./Larger-Ghanaian-Dataset#pipeline), [Ugandan Dataset](./Ugandan-Dataset#pipeline)), a pipeline for turning a website or local document collection into a dataset is vaguely described.  Here that vagueness is supplemented with links to actual code for a more concrete explanation, perhaps enough that others can run the pipeline.
+
