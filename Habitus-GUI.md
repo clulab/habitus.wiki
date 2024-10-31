@@ -31,10 +31,13 @@ Each of the properties files corresponds to an external service that provides th
     
     ![image](https://github.com/user-attachments/assets/8698a3af-f4bd-4939-885d-df2fcdac1da7)
 
-* mapsjsapi-credentials.properties - Google provides mapping for the project.  An account comes with a fairly large allotment of free queries (link to page and screen shot of configuration)
+* mapsjsapi-credentials.properties - Google provides mapping for the project.  An account comes with a fairly large allotment of free queries.  The key needed is for the `Maps JavaScript API` and [instructions](https://developers.google.com/maps/documentation/javascript/get-api-key) for it are fairly comprehensive and comprehensible.  With a valid key, so should be able to see maps like this,
 
+    ![image](https://github.com/user-attachments/assets/6116cbf1-1780-4a58-b2e3-744bb16ec85b)
 
+but without one, you will see a "map" that looks more like this:
 
+    ![image](https://github.com/user-attachments/assets/27692ee8-806c-41b9-bdb1-421516cf53ed)
 
 ### Install Java
 
