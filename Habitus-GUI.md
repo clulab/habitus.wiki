@@ -10,7 +10,7 @@ In the end, you will need to have downloaded the application and have a particul
 
 ### Download the Application
 
-There is a file [habitus.zip](https://arizona.box.com/s/wvkkh31f2bygubymxcyx3f1tq926gin0) available at Box.  Download the file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
+There is a file [habitus.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y) available at Box.  Download the file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
 
 * habitus.jar
 * chatgpt-credentials.properties
