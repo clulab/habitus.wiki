@@ -1,6 +1,6 @@
 ## Introduction
 
-There are multiple Habitus (or more accurately, [Heuristics](https://github.com/clulab/heuristics)) applications with graphical user interfaces under development.  Some versions and configurations are suitable for end users, especially those willing to be alpha and beta testers.  This document describes how to install one such application, the one which looks like this:
+There are multiple Habitus (or more accurately, [Heuristics](https://github.com/clulab/heuristics)) applications with graphical user interfaces (GUIs) under development.  Some versions and configurations are suitable for end users, especially those willing to be alpha and beta testers.  This document describes how to install one such application, the one which looks like this:
 
 ![image](https://github.com/user-attachments/assets/c69aee9b-c439-4f59-a2bb-93191fc95d30)
 
@@ -10,7 +10,7 @@ In the end, you will need to have downloaded the application and have a particul
 
 ### Download the Application
 
-There is a file [habitus.zip]() available at Box.  Download the file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
+There is a file [habitus.zip](https://arizona.box.com/s/wvkkh31f2bygubymxcyx3f1tq926gin0) available at Box.  Download the file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
 
 * habitus.jar
 * chatgpt-credentials.properties
@@ -19,11 +19,17 @@ There is a file [habitus.zip]() available at Box.  Download the file and unzip i
 
 ### Configure the Services
 
-Each of the properties files corresponds to an external service that provides the application with functionality that isn't build in.  To access the services, one needs an API key.  In each case, the key should replace the placeholder in the files: `apikey = placeholder`.  This can be achieved with a simple text editor.
+Each of the properties files corresponds to an external service that provides the application with functionality that isn't build in.  To access the services, one needs an API key similar to a password but assigned by the computer.  In each case, the key should replace the placeholder in the files where it says `apikey = placeholder`.  This can be achieved with a simple text editor.
 
-* elasticsearch-credentials.properties - The application accesses data that is stored in an Elasticsearch database.  The data is not intended for the general public and requires an API key for access.  Please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access so that the application can get to the data.  An internal server is used and there is no cost to users.
+* elasticsearch-credentials.properties - The application accesses data that is stored in an Elasticsearch database.  The data is not intended for the general public and requires an API key for access.  Please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access so that the application can get to the data.  An CLU Lab server is used and there is no cost to users.  When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
 
-* chatgpt-credentials.properties - To use the chat tab in the application, one must have an API key.  These are obtained from OpenAI and can involve costs.  The software is using the `gpt-4` model.
+    ![image](https://github.com/user-attachments/assets/266dbaeb-4d49-4265-9517-704b9121a42e)
+
+    If there is a problem, you will likely see a stack trace in the console window with `Caused by: org.elasticsearch.client.ResponseException: method [GET], host [https://elasticsearch.habitus.clulab.org:443], URI [/habitus/_search?pretty=true], status line [HTTP/1.1 401 Unauthorized]`.
+
+* chatgpt-credentials.properties - To use the chat tab in the application, one must have an API key.  These are obtained from [OpenAI](https://platform.openai.com/account/api-keys) and can involve costs.  The software is using the `gpt-4` model.  If your key is incorrect, you will probably see a stack trace in the console window that includes the text `Caused by: com.theokanning.openai.OpenAiHttpException: Incorrect API key provided: placeholder. You can find your API key at https://platform.openai.com/account/api-keys.` but otherwise you will see a response from ChatGPT to a valid request in the grid tab:
+    
+    ![image](https://github.com/user-attachments/assets/8698a3af-f4bd-4939-885d-df2fcdac1da7)
 
 * mapsjsapi-credentials.properties - Google provides mapping for the project.  An account comes with a fairly large allotment of free queries (link to page and screen shot of configuration)
 
