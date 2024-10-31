@@ -57,7 +57,7 @@ Make special note of the last one.  Given the name, you would expect to find Jav
 
 `jre-11.0.25-full/bin/java -jar habitus.jar`
 
-There is a chance that you need to use backslashes instead or start the command with "./" or in extreme cases modify the `PATH` environment variable.
+There is a chance that you need to use backslashes instead or forward or to start the command with "./" or in extreme cases modify the `PATH` environment variable so that the current directory is used before others.  However, the command should be close to as simple as this one.
 
 ## Execution
 
