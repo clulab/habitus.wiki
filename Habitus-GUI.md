@@ -21,7 +21,7 @@ There is a file [habitus.zip](https://arizona.box.com/s/wvkkh31f2bygubymxcyx3f1t
 
 Each of the properties files corresponds to an external service that provides the application with functionality that isn't built in.  To access the services, one needs an API key similar to a password but assigned by the computer.  In each case, the key should replace the placeholder in the files where it says `apikey = placeholder`.  This can be achieved with a simple text editor.
 
-* elasticsearch-credentials.properties - The application accesses data that is stored in an Elasticsearch database.  The data is not intended for the general public and requires an API key for access.  Please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access so that the application can get to the data.  An CLU Lab server is used and there is no cost to users.  When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
+* elasticsearch-credentials.properties - This is the most important of the three and a "starter" key is pre-configured so that you can initially skip this step, but you might want to complete it later.  The application accesses data that is stored in an Elasticsearch database.  The data is not intended for the general public and requires an API key for access.  Please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access so that the application can get to the data.  An CLU Lab server is used and there is no cost to users.  When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
 
     ![image](https://github.com/user-attachments/assets/266dbaeb-4d49-4265-9517-704b9121a42e)
 
@@ -41,11 +41,11 @@ Each of the properties files corresponds to an external service that provides th
 
 ### Install Java
 
-The software currently requires Java 11 or possibly higher with [JavaFx](https://openjfx.io/) included.  This is likely not the version of Java that you have installed.  It is recommended that you download a copy of the [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java Runtime Engine (JRE, although the JDK will work as well) package for your platform (Windows, Mac, or Linux).  Pick the "Full JRE" (or "Full JDK") for the right operating system and hardware architecture and prefer the `TAR.GZ` or `ZIP` distribution over anything with an installer, because it will be unzipped into a directory and used "as is" without other interference.
+The client software currently requires Java 11 or possibly higher with [JavaFx](https://openjfx.io/) included.  This is likely not the version of Java that you have installed.  It is recommended that you download a copy of the [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java Runtime Engine (JRE, although the JDK will work as well) package for your platform (Windows, Mac, or Linux).  Pick the "Full JRE" (or "Full JDK") for the right operating system and hardware architecture and prefer the `TAR.GZ` or `ZIP` distribution over anything with an installer, because it will be unzipped into a directory and used "as is" without other complications.
 
 ![image](https://github.com/user-attachments/assets/b532af35-e2dd-4c98-a1d3-9fb77e76afbd)
 
-Download it to your habitus directory next to `habitus.jar`or move it there and unzip or un-tar.gz it.  After the Java download file is removed, you might be left with these entries in the filesystem:
+Download it to your habitus directory next to `habitus.jar`or move it there and unzip or un-tar.gz it.  After the Java download file is removed and some containing directories removed, you might be left with these entries in the filesystem:
 
 * habitus.jar
 * chatgpt-credentials.properties
@@ -53,15 +53,17 @@ Download it to your habitus directory next to `habitus.jar`or move it there and 
 * mapsjsapi-credentials.properties
 * jre-11.0.25-full
 
-Make special note of the last one.  Given the name, you would expect to find Java at `jre-11.0.25-full/bin/java`.  To start the habitus program, type the command
-
-`jre-11.0.25-full/bin/java -jar habitus.jar`
-
-There is a chance that you need to use backslashes instead or forward or to start the command with "./" or in extreme cases modify the `PATH` environment variable so that the current directory is used before others.  However, the command should be close to as simple as this one.
+Make special note of the last one.  Given the name, you would expect to find Java at `jre-11.0.25-full/bin/java`.
 
 ## Execution
 
-You will see some diagnostic output in the console window, but hopefully also a GUI on relative short order.  Be sure to visit tabs that confirm your API keys soon after installation.
+To start the habitus program, assuming the directory structure above, type the command
+
+`jre-11.0.25-full/bin/java -jar habitus.jar`
+
+There is a chance that you need to use backslashes instead of forward (depending on command interpreter) or to start the command with "./" or in extreme cases to modify the `PATH` environment variable so that the current directory is used before others.  However, the command should be close to as simple as this one.  Since Java was downloaded from the internet, the operating system, especially MacOS, may warn you with security concerns.  Assuming that is a false alarm (e.g., after running a virus check), one way to get around it is to double click on `jre-11.0.25-full/bin/java` and there OK the program before trying again from the command line.
+
+You should then see some diagnostic output in the console window, but hopefully also a GUI on relative short order.  Be sure to visit tabs that confirm your API keys soon after installation.
 
 ```
 From properties:
