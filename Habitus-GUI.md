@@ -19,7 +19,7 @@ There is a file [habitus.zip](https://arizona.box.com/s/wvkkh31f2bygubymxcyx3f1t
 
 ### Configure the Services
 
-Each of the properties files corresponds to an external service that provides the application with functionality that isn't build in.  To access the services, one needs an API key similar to a password but assigned by the computer.  In each case, the key should replace the placeholder in the files where it says `apikey = placeholder`.  This can be achieved with a simple text editor.
+Each of the properties files corresponds to an external service that provides the application with functionality that isn't built in.  To access the services, one needs an API key similar to a password but assigned by the computer.  In each case, the key should replace the placeholder in the files where it says `apikey = placeholder`.  This can be achieved with a simple text editor.
 
 * elasticsearch-credentials.properties - The application accesses data that is stored in an Elasticsearch database.  The data is not intended for the general public and requires an API key for access.  Please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access so that the application can get to the data.  An CLU Lab server is used and there is no cost to users.  When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
 
