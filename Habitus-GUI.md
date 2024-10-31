@@ -31,18 +31,54 @@ Each of the properties files corresponds to an external service that provides th
     
     ![image](https://github.com/user-attachments/assets/8698a3af-f4bd-4939-885d-df2fcdac1da7)
 
-* mapsjsapi-credentials.properties - Google provides mapping for the project.  An account comes with a fairly large allotment of free queries.  The key needed is for the `Maps JavaScript API` and [instructions](https://developers.google.com/maps/documentation/javascript/get-api-key) for it are fairly comprehensive and comprehensible.  With a valid key, so should be able to see maps like this,
+* mapsjsapi-credentials.properties - Google provides mapping for the project.  An account comes with a fairly large allotment of free queries.  The key needed is for the `Maps JavaScript API` and [instructions](https://developers.google.com/maps/documentation/javascript/get-api-key) for it are fairly comprehensive and comprehensible.  With a valid key, you should be able to see maps like this,
 
     ![image](https://github.com/user-attachments/assets/6116cbf1-1780-4a58-b2e3-744bb16ec85b)
 
-but without one, you will see a "map" that looks more like this:
+    but without one, you will see a "map" that looks more like this:
 
-    ![image](https://github.com/user-attachments/assets/27692ee8-806c-41b9-bdb1-421516cf53ed)
+    ![image](https://github.com/user-attachments/assets/a13bd065-c3af-4284-b811-ea866d864929)
 
 ### Install Java
 
+The software currently requires Java 11 or possibly higher with [JavaFx](https://openjfx.io/) included.  This is likely not the version of Java that you have installed.  It is recommended that you download a copy of the [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java Runtime Engine (JRE, although the JDK will work as well) package for your platform (Windows, Mac, or Linux).  Pick the "Full JRE" (or "Full JDK") for the right operating system and hardware architecture and prefer the `TAR.GZ` or `ZIP` distribution over anything with an installer, because it will be unzipped into a directory and used "as is" without other interference.
+
+![image](https://github.com/user-attachments/assets/b532af35-e2dd-4c98-a1d3-9fb77e76afbd)
+
+Download it to your habitus directory next to `habitus.jar`or move it there and unzip or un-tar.gz it.  After the Java download file is removed, you might be left with these entries in the filesystem:
+
+* habitus.jar
+* chatgpt-credentials.properties
+* elasticsearch-credentials.properties
+* mapsjsapi-credentials.properties
+* jre-11.0.25-full
+
+Make special note of the last one.  Given the name, you would expect to find Java at `jre-11.0.25-full/bin/java`.  To start the habitus program, type the command
+
+`jre-11.0.25-full/bin/java -jar habitus.jar`
+
+There is a chance that you need to use backslashes instead or start the command with "./" or in extreme cases modify the `PATH` environment variable.
 
 ## Execution
 
+You will see some diagnostic output in the console window, but hopefully also a GUI on relative short order.  Be sure to visit tabs that confirm your API keys soon after installation.
 
+```
+From properties:
+  JavaFX Version: [failed]
+  JavaFX Runtime Version: [failed]
+From VersionInfo:
+  JavaFX Version: 11.0.25+1
+  JavaFX Runtime Version: 11.0.25+1+b01
 
+GET /habitus/_search {pretty=true}
+{
+  "size" : 0,
+  "aggs" : {
+    "datasets" : {
+      "terms" : {
+        "size" : 65536,
+        "field" : "dataset",
+        "order" : {
+          "_key" : "asc"
+```
