@@ -8,7 +8,7 @@ There are multiple Habitus (or more accurately, [Heuristics](https://github.com/
 
 A growing number of options are available, so keep them in mind while reading further:
 
-* [habitus-win.zip](link), specifically for Windows
+* [habitus-win.zip](https://arizona.box.com/s/b496zhugygn37xzj6yq25hhzxktb5n8b), specifically for Windows
 * [habitus-java.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y), the bring your own Java option
 
 ## Installation
@@ -19,7 +19,7 @@ In the end, you will need to have downloaded the application and have a particul
 
 There are two different zip files available at Box.  The first listed is specific to Windows and is almost the same as the second except that it has combined the jar file of the second with a [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java distribution into an executable file built with [launch4j](https://launch4j.sourceforge.net/).  One should be able to double click on the extracted executable and not need to download Java for it.  The second zip file does not include Java and the application is usually started with a simple command from the terminal window.  Download the appropriate file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
 
-* [habitus-win.zip]()
+* [habitus-win.zip](https://arizona.box.com/s/b496zhugygn37xzj6yq25hhzxktb5n8b)
   * habitus.exe
   * chatgpt-credentials.properties
   * elasticsearch-credentials.properties
