@@ -4,18 +4,32 @@ There are multiple Habitus (or more accurately, [Heuristics](https://github.com/
 
 ![image](https://github.com/user-attachments/assets/c69aee9b-c439-4f59-a2bb-93191fc95d30)
 
+## Options
+
+A growing number of options are available, so keep them in mind while reading further:
+
+* [habitus-win.zip](link), specifically for Windows
+* [habitus-java.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y), the bring your own Java option
+
 ## Installation
 
 In the end, you will need to have downloaded the application and have a particular version of Java installed and various API keys configured for external services.  The application and templates for the configuration files are available for download from the project's Box account.  Links to pages where API keys can be obtained are included below.  Not all keys are required if the corresponding functionality is not exercised.  Java is a straightforward download and can be configured so as not to interfere with existing installations on your computer.
 
 ### Download the Application
 
-There is a file [habitus.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y) available at Box.  Download the file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
+There are two different zip files available at Box.  The first listed is specific to Windows and is almost the same as the second except that it has combined the jar file of the second with a [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java distribution into an executable file built with [launch4j](https://launch4j.sourceforge.net/).  One should be able to double click on the extracted executable and not need to download Java for it.  The second zip file does not include Java and the application is usually started with a simple command from the terminal window.  Download the appropriate file and unzip it into a preferably empty directory/folder of your choosing.  You should have the files
 
-* habitus.jar
-* chatgpt-credentials.properties
-* elasticsearch-credentials.properties
-* mapsjsapi-credentials.properties
+* [habitus-win.zip]()
+  * habitus.exe
+  * chatgpt-credentials.properties
+  * elasticsearch-credentials.properties
+  * mapsjsapi-credentials.properties
+* [habitus-java.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y)
+  * habitus.jar
+  * chatgpt-credentials.properties
+  * elasticsearch-credentials.properties
+  * mapsjsapi-credentials.properties
+
 
 ### Configure the Services
 
@@ -41,7 +55,7 @@ Each of the properties files corresponds to an external service that provides th
 
 ### Install Java
 
-The client software currently requires Java 11 or possibly higher with [JavaFx](https://openjfx.io/) included.  This is likely not the version of Java that you have installed.  It is recommended that you download a copy of the [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java Runtime Engine (JRE, although the JDK will work as well) package for your platform (Windows, Mac, or Linux).  Pick the "Full JRE" (or "Full JDK") for the right operating system and hardware architecture and prefer the `TAR.GZ` or `ZIP` distribution over anything with an installer, because it will be unzipped into a directory and used "as is" without other complications.
+The client software currently requires Java 11 or possibly higher with [JavaFx](https://openjfx.io/) included.  If you downloaded the Windows version of this software, you should be good already.  Otherwise, the required version of Java is likely not the version of Java that you have installed.  It is recommended that you download a copy of the [Liberica](https://bell-sw.com/pages/downloads/#jdk-11-lts) Java Runtime Engine (JRE, although the JDK will work as well) package for your platform (Windows, Mac, or Linux).  Pick the "Full JRE" (or "Full JDK") for the right operating system and hardware architecture and prefer the `TAR.GZ` or `ZIP` distribution over anything with an installer, because it will be unzipped into a directory and used "as is" without other complications.
 
 ![image](https://github.com/user-attachments/assets/b532af35-e2dd-4c98-a1d3-9fb77e76afbd)
 
@@ -57,7 +71,7 @@ Make special note of the last one.  Given the name, you would expect to find Jav
 
 ## Execution
 
-To start the habitus program, assuming the directory structure above, type the command
+With the Windows version, just double click, but otherwise to start the habitus program, assuming the directory structure above, type the command
 
 `jre-11.0.25-full/bin/java -jar habitus.jar`
 
