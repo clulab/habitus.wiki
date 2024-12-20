@@ -7,7 +7,7 @@ Datasets are slowly being made available via an [Elasticsearch](https://elastics
 * habitus5 = habitus3 + dataset55k.tsv, corrected + ghana-regulations.tsv + ghana-set.tsv + ghana-sitemap.tsv + ghana-stakeholders.tsv + senegal-experiment.tsv + senegal-peanuts.tsv + senegal-rice.tsv + senegal-saed.tsv datasets
 * ~habitus6 = an intermediate version~
 * habitus7 = habitus5 with sanitizedLemmas, sanitizedNamedEntities, and updated locations added
-* habitus = now an alias for habitus5
+* habitus = now an alias for habitus7
 
 For habitus7, the schema/mapping looks like this:
 
