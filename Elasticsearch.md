@@ -3,8 +3,8 @@ Datasets are slowly being made available via an [Elasticsearch](https://elastics
 * ~habitus = an initial version containing only uganda-mining.tsv~
 * habitus2 = uganda-mining.tsv only
 * habitus3 = habitus2 + uganda-pdfs-karamoja.tsv + uganda-pdfs.tsv + uganda.tsv
-* ~habitus4 = habitus3 + dataset44k.tsv, which was found to have errors~
-* habitus5 = habitus3 + dataset44k.tsv, corrected + senegal datasets
+* ~habitus4 = habitus3 + dataset55k.tsv, which was found to have errors~
+* habitus5 = habitus3 + dataset55k.tsv, corrected + ghana-regulations.tsv + ghana-set.tsv + ghana-sitemap.tsv + ghana-stakeholders.tsv + senegal-experiment.tsv + senegal-peanuts.tsv + senegal-rice.tsv + senegal-saed.tsv datasets
 * ~habitus6 = an intermediate version~
 * habitus7 = habitus5 with sanitizedLemmas, sanitizedNamedEntities, and updated locations added
 * habitus = now an alias for habitus5
