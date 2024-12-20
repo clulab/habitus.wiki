@@ -210,7 +210,7 @@ For habitus7, the schema/mapping looks like this:
     "type": "wildcard"
   }
 }
-```j
+```
 
 For habitus5 and before, the schema/mapping was somewhat simpler:
 
