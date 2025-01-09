@@ -6,7 +6,7 @@ Habitus data is expected to be stored "on the backend" in an [Elasticsearch](htt
 
 Although either [Docker Desktop](https://www.docker.com/products/docker-desktop/) or the [Docker Engine](https://docs.docker.com/engine/install/) can be used, the former is more common on personal machines and screenshots below will show it in use.  Users with previous docker engine experience should be able to perform the equivalent operations from the command line.  Make sure that docker is installed and available before continuing.  It may mean that Docker Desktop needs to be started up.  A command like `which docker` (Linux/Mac) or `get-command docker` (Windows PowerShell) should respond positively.
 
-Below is a docker compose file that can be used to run Elasticsearch in a way that is compatible with Habitus.  Port 9200 is being used and containers and volumes are given names that should make their association with Habitus obvious.  Create a file called `docker-compose.yml` with this text as content and on the command line in the same directory run `docker compose up`.
+Below is a docker compose file that can be used to run Elasticsearch in a way that is compatible with Habitus.  Port 9200 is being used and containers and volumes are given names that should make their association with Habitus obvious.  Create a file called `docker-compose.yml` with this text as content, and on the command line in the same directory run `docker compose up`.
 
 ```
 services:
@@ -26,6 +26,14 @@ volumes:
   elasticsearch_volume_for_habitus:
 
 ```
+
+After a wait for the initial download, you will hopefully observe output without blatant errors.  Furthermore, in the Docker Desktop window, the image, container, and volume should be apparent:
+
+![image](https://github.com/user-attachments/assets/f9b4cd29-89a7-4ac1-bae5-016757327b35)
+
+![image](https://github.com/user-attachments/assets/ba0b86ce-4ee3-43a6-a145-7b65ad490efc)
+
+![image](https://github.com/user-attachments/assets/9869808b-beb5-4dd6-bae5-451eef060ac5)
 
 
 ## Configuration
