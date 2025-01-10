@@ -98,3 +98,67 @@ curl --location 'http://localhost:9200/_security/api_key/grant' \
 
 ![image](https://github.com/user-attachments/assets/6d86da8c-d318-4f12-a9e5-ce18947c5cfc)
 
+The same three steps need to be performed for the viewer, with slightly different inputs.  Copy, paste, and enter the commands below with the passwords filled in appropriately and be sure to record the last API key.
+
+```
+curl --location 'http://localhost:9200/_security/role/habitus_viewer_role' \
+--header 'Content-Type: application/json' \
+--data '{
+  "cluster": [ "all" ],
+  "indices": [ {
+    "names": [ "habitus" ],
+    "privileges": [ "read" ]
+  } ]
+}
+' \
+--user elastic:<elastic_password>
+```
+
+```
+curl --location 'http://localhost:9200/_security/user/habitus_viewer_user' \
+--header 'Content-Type: application/json' \
+--data '{
+  "password" : "<habitus_viewer_user_password>",
+  "roles" : [ "habitus_viewer_role" ]
+}
+' \
+--user elastic:<elastic_password>
+```
+
+```
+curl --location 'http://localhost:9200/_security/api_key/grant' \
+--header 'Content-Type: application/json' \
+--data '{
+  "grant_type": "password",
+  "username": "habitus_viewer_user",
+  "password": "<habitus_viewer_user_password>",
+  "api_key" : {
+    "name": "habitus_viewer_apikey"
+  }
+}
+' \
+--user elastic:<elastic_password>
+```
+
+After this the container can be stopped or even deleted.  The configured values should be saved in the `elasticsearch_volume_for_habitus` and reused if the container is restarted.  When the container is running, you should be able to navigate to [http://localhost:9200/](http://localhost:9200/) and see output from the running Elasticsearch instance after authenticating with the elastic credentials
+:
+```json
+{
+    "name": "00fc73575575",
+    "cluster_name": "docker-cluster",
+    "cluster_uuid": "f7LuNPfwQlqDs2-GQfvdcA",
+    "version": {
+        "number": "8.17.0",
+        "build_flavor": "default",
+        "build_type": "docker",
+        "build_hash": "2b6a7fed44faa321997703718f07ee0420804b41",
+        "build_date": "2024-12-11T12:08:05.663969764Z",
+        "build_snapshot": false,
+        "lucene_version": "9.12.0",
+        "minimum_wire_compatibility_version": "7.17.0",
+        "minimum_index_compatibility_version": "7.0.0"
+    },
+    "tagline": "You Know, for Search"
+}
+```
+
