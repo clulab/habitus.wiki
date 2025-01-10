@@ -64,3 +64,20 @@ curl --location 'http://localhost:9200/_security/role/habitus_editor_role' \
 
 ![image](https://github.com/user-attachments/assets/606a2601-2216-476a-9599-112635cd8ee9)
 
+For the `habitus_viewer_user` use the command below with the same `<elastic_password>` as above and an additional, new `<habitus_viewer_user_password>` for the new user and expect output `{"created":true}`.
+
+```
+curl --location 'http://localhost:9200/_security/user/habitus_editor_user' \
+--header 'Content-Type: application/json' \
+--data '{
+  "password" : "<habitus_viewer_user_password>",
+  "roles" : [ "habitus_editor_role" ]
+}
+' \
+--user elastic:<elastic_password>
+
+```
+
+![image](https://github.com/user-attachments/assets/06fb7488-1e39-42a2-bba5-7ef7ece1b77b)
+
+
