@@ -70,14 +70,31 @@ For the `habitus_viewer_user` use the command below with the same `<elastic_pass
 curl --location 'http://localhost:9200/_security/user/habitus_editor_user' \
 --header 'Content-Type: application/json' \
 --data '{
-  "password" : "<habitus_viewer_user_password>",
+  "password" : "<habitus_editor_user_password>",
   "roles" : [ "habitus_editor_role" ]
 }
 ' \
 --user elastic:<elastic_password>
-
 ```
 
 ![image](https://github.com/user-attachments/assets/06fb7488-1e39-42a2-bba5-7ef7ece1b77b)
 
+The editor finally needs an API key, which is produced by the command below after substitution of both the passwords.  In this case the output contains important information, the encoded value of the `habitus_editor_apikey`, which should be recorded: `{"id":"PiWZTZQBzilMZbltdMFq","name":"habitus_editor_apikey","api_key":"nD9zaN8FTOizxb7YfHjFjg","encoded":"UGlXWlRaUUJ6aWxNWmJsdGRNRnE6bkQ5emFOOEZUT2l6eGI3WWZIakZqZw=="}`
+
+```
+curl --location 'http://localhost:9200/_security/api_key/grant' \
+--header 'Content-Type: application/json' \
+--data '{
+  "grant_type": "password",
+  "username": "habitus_editor_user",
+  "password": "<habitus_editor_user_password>",
+  "api_key" : {
+    "name": "habitus_editor_apikey"
+  }
+}
+' \
+--user elastic:<elastic_password>
+```
+
+![image](https://github.com/user-attachments/assets/6d86da8c-d318-4f12-a9e5-ce18947c5cfc)
 
