@@ -42,7 +42,7 @@ The next step is to create some local Elasticsearch accounts so that the Habitus
 
 The easiest way to set the elastic password is from a command line within the running container which can be accessed in Docker Desktop by clicking on the word "elasticsearch" next to the line that shows a Container ID as in the screenshot above with the Containers.  On that same line there is also menu icon which will bring up an "Open in terminal" option to click on and achieve the same effect.  The window should change so that there is an "Exec" tab.  In that tab enter the command `./bin/elasticsearch-reset-password -u elastic` and respond to the prompts.
 
-![image](https://github.com/user-attachments/assets/92b72532-c25e-42d2-a53c-e50ab118ce96)
+![1-elastic](https://github.com/user-attachments/assets/0ef6a443-0beb-4fea-9b04-c8ab3f3ecf78)
 
 Record the elastic password in a safe place; it will be reused to create two additional accounts for editor and viewer.  Each involves a role, user, and API key, so the set of three commands is repeated.  Both the passwords and the API keys should be recorded.  The latter are needed for configuration of other Habitus components.
 
@@ -62,7 +62,7 @@ curl --location 'http://localhost:9200/_security/role/habitus_editor_role' \
 --user elastic:<elastic_password>
 ```
 
-![image](https://github.com/user-attachments/assets/606a2601-2216-476a-9599-112635cd8ee9)
+![2-editorrole](https://github.com/user-attachments/assets/2c147f91-d697-4f87-8a2f-162f859219b1)
 
 For the `habitus_viewer_user` use the command below with the same `<elastic_password>` as above and an additional, new `<habitus_viewer_user_password>` for the new user and expect output `{"created":true}`.
 
@@ -77,7 +77,7 @@ curl --location 'http://localhost:9200/_security/user/habitus_editor_user' \
 --user elastic:<elastic_password>
 ```
 
-![image](https://github.com/user-attachments/assets/06fb7488-1e39-42a2-bba5-7ef7ece1b77b)
+![3-editoruser](https://github.com/user-attachments/assets/121e9a21-e7d3-4d0f-b59a-d761c614ce7e)
 
 The editor finally needs an API key, which is produced by the command below after substitution of both the passwords.  In this case the output contains important information, the encoded value of the `habitus_editor_apikey`, which should be recorded: `{"id":"PiWZTZQBzilMZbltdMFq","name":"habitus_editor_apikey","api_key":"nD9zaN8FTOizxb7YfHjFjg","encoded":"UGlXWlRaUUJ6aWxNWmJsdGRNRnE6bkQ5emFOOEZUT2l6eGI3WWZIakZqZw=="}`
 
@@ -96,7 +96,7 @@ curl --location 'http://localhost:9200/_security/api_key/grant' \
 --user elastic:<elastic_password>
 ```
 
-![image](https://github.com/user-attachments/assets/6d86da8c-d318-4f12-a9e5-ce18947c5cfc)
+![4-editorapikey](https://github.com/user-attachments/assets/92e4d731-e8bd-4732-82e0-8c65f3eea2a9)
 
 The same three steps need to be performed for the viewer, with slightly different inputs.  Copy, paste, and enter the commands below with the passwords filled in appropriately and be sure to record the last API key.
 
