@@ -22,3 +22,7 @@ services:
       - NLP_PORT=9201
       - NLP_HOST=0.0.0.0
 ```
+
+## Configuration
+
+The settings shown above should match expectations of the image.  Environment variables can be changed to affect behavior and if need be, one can uncomment lines and with `docker compose run backend-nlp` get to a command line to diagnose problems.  From there the software can be run with `java -jar habitus-nlp.jar`.
