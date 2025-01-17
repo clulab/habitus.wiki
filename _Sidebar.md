@@ -9,6 +9,7 @@
   * [Grid Files](./Grid-Files)
   * [Grid with Beliefs](./Grid-with-Beliefs)
 * Habitus Application
+  * [Habitus Application Overview](./Habitus-Application-Overview)
   * [Habitus Backend - Elasticsearch](./Habitus-Backend-‐-Elasticsearch)
   * [Habitus Backend - NLP server](./Habitus-Backend-‐-NLP-server)
   * [Habitus Middleend (editor)](./Habitus-Middleend-(editor))
