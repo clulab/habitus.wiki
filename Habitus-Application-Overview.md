@@ -19,11 +19,11 @@ From the organization of the roles above, one can see that tasks can be divided 
 
 ## Deployment
 
-There are two basic deployment scenarios, local and remote, and the standard packaging differs between the two.  People can run the software on a local computer.  This might be for a solo researcher or someone preparing data locally to be later investigated by others after the data has been transferred to an Elasticsearch instance set up for sharing.  The software can also be set up to run from a server with as little as possible local overhead.  This works well if there are multiple investigators.  These ideas lead to this table where ❌ means installed, but remotely, probably by someone else.
+There are two basic deployment scenarios, local and remote, and the standard packaging differs between the two.  People can run the software on a local computer.  This might be for a solo researcher or someone preparing data locally to be later investigated by others after the data has been transferred to an Elasticsearch instance set up for sharing.  The software can also be set up to run from a server with as little as possible local overhead.  This works well if there are multiple investigators.  These ideas lead to this table where ➖ means installed, but remotely, probably by someone else.
 
 | Activity | Location | Elasticsearch | Backend-NLP | Middleend | Frontend | 
 | ---- | ---- | ---- | ---- | ---- | ----- |
 | preparer | local | ✔ | | ✔ | |
 | investigator | local | ✔ | ✔ | | ✔ |
-| investigator | remote | ❌ | ❌ | | ✔ |
+| investigator | remote | ➖ | ➖ | | ✔ |
 
