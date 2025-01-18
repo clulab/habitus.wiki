@@ -9,7 +9,7 @@ As with the other software, it is expected that Docker is pre-installed.  Copy t
 ```
 services:
   backend-nlp:
-    image: habitus_backend_nlp:latest
+    image: clulab/habitus_backend_nlp:0.1.0
     container_name: habitus_backend_nlp_container
     # tty: true
     # stdin_open: true
