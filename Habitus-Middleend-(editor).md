@@ -9,7 +9,7 @@ Given that Docker is pre-installed, a `docker-compose.yml` file with the content
 ```
 services:
   middleend:
-    image: habitus_middleend:latest
+    image: clulab/habitus_middleend:latest
     container_name: habitus_middleend_container
     volumes:
       - ./locations:/home/habitus/locations
