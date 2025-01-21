@@ -11,6 +11,9 @@ A growing number of options are available, so keep them in mind while reading fu
 * [habitus-win.zip](https://arizona.box.com/s/b496zhugygn37xzj6yq25hhzxktb5n8b), specifically for Windows
 * [habitus-java.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y), the bring your own Java option
 
+Each can be configured to access data either on the local machine or on a server.  The default is to use localhost.
+
+
 ## Installation
 
 In the end, you will need to have downloaded the application and have a particular version of Java installed and various API keys configured for external services.  The application and templates for the configuration files are available for download from the project's Box account.  Links to pages where API keys can be obtained are included below.  Not all keys are required if the corresponding functionality is not exercised.  Java is a straightforward download and can be configured so as not to interfere with existing installations on your computer.
@@ -22,12 +25,12 @@ There are two different zip files available at Box.  The first listed is specifi
 * [habitus-win.zip](https://arizona.box.com/s/b496zhugygn37xzj6yq25hhzxktb5n8b)
   * habitus.exe
   * chatgpt-credentials.properties
-  * elasticsearch-credentials.properties
+  * elasticsearch-viewer-credentials.properties
   * mapsjsapi-credentials.properties
 * [habitus-java.zip](https://arizona.box.com/s/h97mqdu5rsn9zxa7da1hn7mitnj8df4y)
   * habitus.jar
   * chatgpt-credentials.properties
-  * elasticsearch-credentials.properties
+  * elasticsearch-viewer-credentials.properties
   * mapsjsapi-credentials.properties
 
 
@@ -35,7 +38,14 @@ There are two different zip files available at Box.  The first listed is specifi
 
 Each of the properties files corresponds to an external service that provides the application with functionality that isn't built in.  To access the services, one needs an API key similar to a password but assigned by the computer.  In each case, the key should replace the placeholder in the files where it says `apikey = placeholder`.  This can be achieved with a simple text editor.
 
-* elasticsearch-credentials.properties - This is the most important of the three and a "starter" key is pre-configured so that you can initially skip this step, but you might want to complete it later.  The application accesses data that is stored in an Elasticsearch database.  The data is not intended for the general public and requires an API key for access.  Please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access so that the application can get to the data.  An CLU Lab server is used and there is no cost to users.  When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
+* elasticsearch-viewer-credentials.properties - This is the most important of the three.  The application accesses (in this case to view) data that is stored in an Elasticsearch database.  (A similar elasticsearch-editor-credentials.properties file is used for editors of the data.)  The data is not intended for the general public and requires an API key for access.  If you are running a database locally, then this key should have been produced during the [configuration of the database](https://github.com/clulab/habitus/wiki/Habitus-Backend-%E2%80%90-Elasticsearch#configuration).  If you want to access data that was collected as part of the Habitus program, please contact the UA Habitus team for an Elasticsearch account and a key that will provide read access.  A CLU Lab server is used and there is no cost to users.
+
+Several environment variables can be set to control which database server is accessed.  The variables are
+* ELASTICSEARCH_PROTOCOL - defaults to http, but use https for Habitus data.
+* ELASTICSEARCH_HOST - defaults to localhost, but use elasticsearch.habitus.clulab.org for our server data.
+* ELASTICSEARCH_PORT - defaults to 9200, but use 443 to match the https if appropriate.
+
+When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
 
     ![image](https://github.com/user-attachments/assets/266dbaeb-4d49-4265-9517-704b9121a42e)
 
@@ -63,7 +73,7 @@ Download it to your habitus directory next to `habitus.jar`or move it there and 
 
 * habitus.jar
 * chatgpt-credentials.properties
-* elasticsearch-credentials.properties
+* elasticsearch-viewer-credentials.properties
 * mapsjsapi-credentials.properties
 * jre-11.0.25-full
 
