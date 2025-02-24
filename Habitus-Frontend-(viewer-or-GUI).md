@@ -45,6 +45,11 @@ Several environment variables can be set to control which database server is acc
 * ELASTICSEARCH_HOST - defaults to localhost, but use elasticsearch.habitus.clulab.org for our server data.
 * ELASTICSEARCH_PORT - defaults to 9200, but use 443 to match the https if appropriate.
 
+There is also an NLP (Natural Language Processing) server that may be running either locally or remotely.  It requirea configuration with environment variables if the defaults are not appropriate:
+* NLP_PROTOCOL - defaults to http, but use https for access to the clulab server.
+* NLP_HOST - defaults to localhost, but use nlp.habitus.clulab.org for our server.
+* NLP_PORT - defaults to 9201, but use 443 to match the https if appropriate.
+
 When the application starts, it immediately collects some summary information for display in the database tab, so if you see information like that below, your key is working.
 
     ![image](https://github.com/user-attachments/assets/266dbaeb-4d49-4265-9517-704b9121a42e)
